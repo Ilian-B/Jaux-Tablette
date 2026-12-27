@@ -1,0 +1,126 @@
+import {
+  BLANC, BLEU, BRUN_FONCE, CREME, GRIS, GRIS_FONCE, JAUNE, NOIR, ORANGE, ROSE, ROSE_VIF, ROUGE, ROUTE,
+  TURQUOISE, VERT, VERT_CLAIR, VIOLET, detail, ombre, ovale, passage, reflet, roue, roueDetaillee, trait,
+  tube, vitre, zone, zoneOvale,
+} from './outils.js';
+
+export const voitures = [
+  {
+    nom: 'le bus',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'rectangle', couleur: VERT, x: 500, y: 235, l: 560, h: 230 },
+      { forme: 'rectangle', couleur: JAUNE, x: 715, y: 245, l: 80, h: 180 },
+      roue(350, 370), roue(590, 370),
+    ],
+    illustration: [
+      zone('M216 360v-200q0-30 30-30h480q30 0 36 30l20 110v78q0 12-12 12z', VERT), ombre('M216 326h566v22q0 12-12 12h-554z'), reflet('M244 138h470v8h-470z'),
+      zone('M216 276h566v24h-566z', JAUNE),
+      ...[[238, '#f6c9a0', BRUN_FONCE], [338, '#a86f47', NOIR], [438, '#f6c9a0', ORANGE], [538, '#d79b6c', NOIR]].map(([x, peau, cheveux]) => vitre(`M${x} 162h86v88h-86z`)
+        + ovale(x + 43, 214, 24, 26, peau) + detail(`M${x + 18} 208q0-26 25-26t25 26q-24-14-50 0z`, cheveux) + ovale(x + 35, 214, 3, 4, NOIR) + ovale(x + 51, 214, 3, 4, NOIR) + trait(`M${x + 35} 226q8 7 16 0`, '#3a3346', 3) + reflet(`M${x + 6} 168h20l-14 34h-6z`)),
+      zone('M646 160h76v190h-76z', '#2f8442'), vitre('M656 172h24v110h-24zM688 172h24v110h-24z'), trait('M684 160v190'),
+      vitre('M738 160h4q10 0 12 10l16 86h-32z'), ovale(768, 318, 10, 13, '#fff3b0'), detail('M734 344h50q8 0 8 8t-8 8h-50z', GRIS),
+      passage(330), passage(576), roueDetaillee(330, 372, 56), roueDetaillee(576, 372, 56),
+    ],
+  },
+  {
+    nom: 'le tout-terrain',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'carré', couleur: ORANGE, x: 470, y: 125, l: 150, h: 150 },
+      { forme: 'rectangle', couleur: VIOLET, x: 500, y: 235, l: 540, h: 100 },
+      { forme: 'rond', couleur: NOIR, x: 340, y: 335, l: 190, h: 190 },
+      { forme: 'rond', couleur: NOIR, x: 660, y: 335, l: 190, h: 190 },
+    ],
+    illustration: [
+      tube('M340 336l80-70M660 336l-80-70M340 336h320', GRIS_FONCE, 12),
+      zone('M232 262v-62q0-12 12-12h126l34-84q6-14 22-14h126q14 0 24 12l62 84h102q32 4 34 40v36q0 8-10 8h-522q-10 0-10-8z', VIOLET), ombre('M232 246h542v16q0 8-10 8h-522q-10 0-10-8z'),
+      vitre('M426 110h50v76h-82z'), vitre('M496 110h50q8 0 12 6l52 70h-114z'), reflet('M508 118h22l-10 60h-12zM440 118h18l-24 60h-14z'),
+      zone('M330 264q40-72 150-64q-34 14-28 26q34-20 100-14q-34 8-38 20q56-12 94-6q-66 38-160 38z', JAUNE),
+      trait('M486 188v14M508 206h24'), ovale(758, 222, 12, 16, '#fff3b0'), detail('M736 250h48q8 0 8 8t-8 10h-48z', GRIS), detail('M232 206h14v26h-14z', ROUGE),
+      detail('M420 80h120v10h-120z', GRIS_FONCE), ...[438, 480, 522].map((x) => ovale(x, 68, 15, 13, '#fff3b0') + trait(`M${x} 55a15 13 0 1 0 .1 0`, '#3a3346', 4)),
+      ...[340, 660].flatMap((x) => [...Array.from({ length: 14 }, (_, i) => `<rect x="-12" y="-92" width="24" height="22" rx="4" fill="#454d5c" transform="translate(${x} 336) rotate(${i * 25.7})"/>`), roueDetaillee(x, 336, 82)]),
+    ],
+  },
+  {
+    nom: 'la camionnette de glaces',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'rectangle', couleur: ROSE, x: 440, y: 245, l: 400, h: 210 },
+      { forme: 'carré', couleur: BLANC, x: 710, y: 280, l: 140, h: 140 },
+      roue(340, 370), roue(690, 370),
+    ],
+    illustration: [
+      zone('M368 62h84l-42 76z', '#dfa052'), trait('M384 78l34 34M402 70l28 26M436 78l-34 34M418 70l-28 26', '#b37a30', 3),
+      zone('M362 62a48 46 0 1 1 96 0q-12 14-24 2q-12 14-24 2q-12 12-24 0q-12 10-24-4z', ROSE_VIF), detail('M410 0a11 11 0 1 0 .1 0z', ROUGE), trait('M384 40l8 6M424 34l-6 8M436 52l-8-4', '#fff', 5),
+      zone('M222 360v-210q0-18 18-18h330v228z', ROSE), zone('M570 360v-170h80q20 0 30 18l34 62l34 10q28 8 28 36v34q0 10-10 10z', BLANC),
+      zone('M222 316h554v26h-554z', TURQUOISE), ombre('M222 332h554v18q0 10-10 10h-544z'),
+      vitre('M290 186h210v86h-210z'), ovale(350, 236, 24, 26, '#f6c9a0'), detail('M324 224q0-34 26-34t26 34z', '#fff'), ovale(343, 236, 3, 4, NOIR), ovale(358, 236, 3, 4, NOIR), trait('M342 248q8 7 16 0', '#3a3346', 3), detail('M322 272q4-14 28-14t28 14z', BLEU),
+      detail('M430 250l12 22h-24zM466 250l12 22h-24z', '#dfa052'), ovale(430, 242, 13, 12, CREME), ovale(466, 242, 13, 12, VERT_CLAIR),
+      detail('M280 272h230v14h-230z', BLANC), ...[0, 1, 2, 3, 4].map((i) => zone(`M${280 + i * 46} 156h46v34a23 18 0 0 1-46 0z`, i % 2 ? BLANC : ROUGE)),
+      vitre('M600 214h46q8 0 12 8l26 48h-84z'), reflet('M610 222h18l-12 40h-6z'), trait('M588 206v104M600 288h22'),
+      ovale(762, 308, 10, 13, '#fff3b0'), detail('M728 344h50q8 0 8 8t-8 8h-50z', GRIS),
+      passage(330), passage(672), roueDetaillee(330, 372, 56), roueDetaillee(672, 372, 56),
+    ],
+  },
+  {
+    nom: 'la voiture de course',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'demi-rond', couleur: BLEU, x: 480, y: 250, l: 180, h: 90 },
+      { forme: 'rectangle', couleur: JAUNE, x: 285, y: 235, l: 130, h: 40 },
+      { forme: 'rectangle', couleur: ROUGE, x: 500, y: 335, l: 540, h: 80 },
+      roue(340, 370), roue(660, 370),
+    ],
+    illustration: [
+      tube('M246 226l12 80M294 226l6 70', GRIS_FONCE, 8), zone('M208 188h126q8 0 8 8v24q0 8-8 8h-126q-8 0-8-8v-24q0-8 8-8z', BLEU),
+      zoneOvale(462, 236, 44, 44, JAUNE), detail('M466 220h40q4 20-4 32h-36z', '#39404d'), reflet('M474 226h12v18h-12z'), trait('M424 214q20-14 40-14', ROUGE, 9),
+      zone('M216 356l18-34q62-32 152-42l40-14q44-20 104-8l60 26q116 10 196 54q10 8 8 18z', ROUGE), ombre('M220 344h568q4 6 4 12h-576z'),
+      vitre('M512 262q16-34 40-36l22 50z'), zone('M590 290q100 8 170 36l-130 6q-30-20-40-42z', BLANC), reflet('M250 324q70-30 150-34l-6 12q-70 6-140 34z'),
+      zoneOvale(500, 312, 31, 31, BLANC), trait('M488 298h25l-15 30', NOIR, 8),
+      detail('M716 356h80v16h-80z', BLEU), detail('M204 326h34v14h-34z', GRIS),
+      roueDetaillee(318, 370, 58), roueDetaillee(664, 370, 58),
+    ],
+  },
+  {
+    nom: 'la voiture de police',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'rectangle', couleur: ROUGE, x: 490, y: 115, l: 100, h: 40 },
+      { forme: 'demi-rond', couleur: BLANC, x: 490, y: 200, l: 280, h: 130 },
+      { forme: 'rectangle', couleur: BLEU, x: 500, y: 320, l: 520, h: 110 },
+      roue(350, 370), roue(650, 370),
+    ],
+    illustration: [
+      detail('M446 164v-26q0-12 12-12h32v38z', ROUGE), detail('M490 164v-38h32q12 0 12 12v26z', '#5aa2f5'), reflet('M456 134h12v26h-12zM500 134h12v26h-12z'),
+      zone('M228 352v-50q0-22 24-26l86-10l40-84q8-18 30-18h170q20 0 32 16l56 84l76 12q30 6 30 36v40q0 12-14 12h-516q-14 0-14-12z', BLEU),
+      zone('M368 270h270l10 74h-280z', BLANC), ombre('M228 334h544v18q0 12-14 12h-516q-14 0-14-12z'),
+      vitre('M396 192q4-8 14-8h70v78h-118z'), vitre('M500 184h72q10 0 16 8l50 70h-138z'), reflet('M512 192h26l-14 62h-12zM420 192h20l-30 62h-16z'),
+      ovale(566, 214, 20, 22, '#f6c9a0'), detail('M542 204q2-22 24-22t26 22l10 4h-60z', '#1f4f96'), ovale(574, 214, 3, 4, NOIR), trait('M566 226q6 4 12 0', '#3a3346', 3),
+      trait('M490 268v76M510 290h26'), detail('M428 282l9 17l19 3l-14 13l4 19l-18-9l-17 9l3-19l-14-13l19-3z', JAUNE),
+      ovale(756, 306, 12, 16, '#fff3b0'), detail('M230 296h16v26h-18z', ROUGE), detail('M716 340h62q8 0 8 8t-8 10h-62z', GRIS), detail('M222 340h56v18h-56q-8 0-8-9t8-9z', GRIS),
+      passage(332), passage(664), roueDetaillee(332, 372, 56), roueDetaillee(664, 372, 56),
+    ],
+  },
+  {
+    nom: 'le taxi',
+    sol: ROUTE,
+    pieces: [
+      { forme: 'rectangle', couleur: BLANC, x: 480, y: 125, l: 120, h: 45 },
+      { forme: 'carré', couleur: ORANGE, x: 410, y: 210, l: 130, h: 130 },
+      { forme: 'carré', couleur: ORANGE, x: 545, y: 210, l: 130, h: 130 },
+      { forme: 'rectangle', couleur: JAUNE, x: 500, y: 325, l: 540, h: 110 },
+      roue(350, 370), roue(650, 370),
+    ],
+    illustration: [
+      zone('M432 162v-34q0-10 10-10h96q10 0 10 10v34z', CREME), trait('M456 140h68', NOIR, 9),
+      zone('M228 352v-50q0-22 24-26l86-10l40-84q8-18 30-18h170q20 0 32 16l56 84l76 12q30 6 30 36v40q0 12-14 12h-516q-14 0-14-12z', JAUNE), ombre('M228 334h544v18q0 12-14 12h-516q-14 0-14-12z'),
+      vitre('M396 192q4-8 14-8h70v78h-118z'), vitre('M500 184h72q10 0 16 8l50 70h-138z'), reflet('M512 192h26l-14 62h-12zM420 192h20l-30 62h-16z'),
+      ovale(566, 216, 20, 22, '#a86f47'), detail('M542 206q0-24 24-24t24 24l14 4h-62z', VERT), ovale(574, 216, 3, 4, NOIR), trait('M564 228q8 5 14-1', '#3a3346', 3),
+      detail('M246 292h500v28h-500z', '#fff'), ...Array.from({ length: 25 }, (_, i) => `<rect x="${246 + i * 20}" y="${i % 2 ? 306 : 292}" width="20" height="14" fill="${NOIR}" stroke="none"/>`),
+      trait('M490 268v80M510 280h24M360 268v60'),
+      ovale(760, 306, 9, 15, '#fff3b0'), detail('M229 296h13v26h-14z', ROUGE), detail('M716 340h62q8 0 8 8t-8 10h-62z', GRIS), detail('M222 340h56v18h-56q-8 0-8-9t8-9z', GRIS),
+      passage(332), passage(664), roueDetaillee(332, 372, 56), roueDetaillee(664, 372, 56),
+    ],
+  },
+];

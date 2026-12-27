@@ -21,26 +21,43 @@ body {
 #ecran { position: absolute; inset: 0; }
 
 .accueil {
+  /* 224px réservés sur le grand côté pour ne pas passer sous le bouton maison. */
+  --ecart: 32px;
+  --c: var(--colonnes);
+  --r: var(--rangees);
+  --marge-l: 224px;
+  --marge-h: 48px;
+  --tuile: min(
+    (100vw - var(--marge-l) - (var(--c) - 1) * var(--ecart)) / var(--c),
+    (100vh - var(--marge-h) - (var(--r) - 1) * var(--ecart)) / var(--r),
+    320px
+  );
   height: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(var(--c), var(--tuile));
+  grid-auto-rows: var(--tuile);
+  gap: var(--ecart);
   align-content: center;
   justify-content: center;
 }
+@media (orientation: portrait) {
+  .accueil {
+    --c: var(--colonnes-portrait);
+    --r: var(--rangees-portrait);
+    --marge-l: 48px;
+    --marge-h: 224px;
+  }
+}
 
 .tuile {
-  width: min(38vw, 38vh);
-  aspect-ratio: 1;
   padding: 0;
-  border: 10px solid #fff;
-  border-radius: 40px;
+  border: 8px solid #fff;
+  border-radius: 36px;
   background: #fff;
   overflow: hidden;
 }
 .tuile:active { transform: scale(.95); }
-.tuile svg { width: 100%; height: 100%; display: block; }
+.tuile > svg { width: 100%; height: 100%; display: block; }
 
 .jeu, .jeu > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
@@ -59,12 +76,8 @@ body {
 
 .piece { cursor: grab; }
 .piece.revient { transition: transform .3s ease-out; }
-.vehicule.part { transition: transform 2.2s ease-in; transform: translateX(1400px); }
-.vehicule.decolle { transition: transform 2.2s ease-in; transform: translateY(-1200px); }
-
-/* Écran de choix à plus de trois images : quatre par rangée. */
-.petites { gap: 32px; }
-.petites .tuile { width: min(20vw, 36vh); border-width: 8px; }
+.sujet.part { transition: transform 2.2s ease-in; transform: translateX(1400px); }
+.sujet.decolle { transition: transform 2.2s ease-in; transform: translateY(-1200px); }
 
 /* --grand cartes sur le grand côté de l'écran, --petit sur l'autre ;
    224px réservés sur le grand côté pour ne pas passer sous le bouton maison. */
@@ -102,3 +115,35 @@ body {
 .face, .carte.visible .dos { display: none; }
 .carte.visible .face { display: block; }
 @keyframes retourner { from { transform: scaleX(0); } }
+
+.atelier {
+  height: 100%;
+  display: flex;
+  gap: 20px;
+  padding: 20px 20px 20px 112px;
+}
+.feuille { flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(2, 84px);
+  grid-auto-rows: 84px;
+  gap: 16px;
+  align-content: center;
+}
+.pot, .defaire { padding: 0; border: 6px solid #fff; border-radius: 50%; background: #fff; }
+.pot.choisi { border-color: #2d3440; transform: scale(1.14); }
+.defaire { grid-column: 1 / -1; border-radius: 42px; }
+.defaire svg { display: block; height: 100%; margin: auto; }
+
+@media (orientation: portrait) {
+  .atelier { flex-direction: column; padding: 112px 20px 20px; }
+  .palette { grid-template-columns: repeat(6, 84px); justify-content: center; }
+  .defaire { grid-column: auto; border-radius: 50%; }
+}
+
+/* Coloriage : seules les zones captent le doigt ; toucher un œil colorie la tête. */
+.feuille * { pointer-events: none; }
+.feuille .zone { pointer-events: auto; }
+
+.apparait { transform-box: fill-box; transform-origin: center; animation: apparait .5s ease-out; }
+@keyframes apparait { from { opacity: 0; transform: scale(.85); } }

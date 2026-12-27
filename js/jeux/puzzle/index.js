@@ -1,9 +1,8 @@
 import { sons } from '../../core/audio.js';
-import { jeuAvecChoix } from '../../core/choix.js';
-import { creer, dessinerVehicule, vignette } from '../../core/dessin.js';
+import { jeuAvecChoix, parTheme } from '../../core/choix.js';
+import { creer, dessinerSujet, paysage, vignette } from '../../core/dessin.js';
 import { ajouterPiece } from '../../core/glisser.js';
 import { melanger } from '../../core/melanger.js';
-import { vehicules } from '../../core/vehicules.js';
 import { dire } from '../../core/voix.js';
 import { bienPlacee, contour, decouper, rangerBac } from './logique.js';
 
@@ -18,37 +17,36 @@ const niveaux = [
 ];
 
 /**
- * Image du puzzle, de (0,0) à (COTE,COTE). Soleil, oiseaux et nuage évitent
+ * Image du puzzle, de (0,0) à (COTE,COTE). Soleil, oiseaux et nuages évitent
  * d'avoir plusieurs pièces de ciel vide impossibles à distinguer.
  */
-function image(vehicule) {
-  const g = creer('g', { transform: `scale(${COTE / 600}) translate(-200 60)` });
-  g.innerHTML = `<rect x="200" y="-60" width="600" height="600" fill="#bfe6f7"/>
-    <rect x="200" y="425" width="600" height="115" fill="${vehicule.sol}"/>
-    <circle cx="275" cy="20" r="42" fill="#ffc82e"/>
-    <path d="M440 0q20-24 40 0q20-24 40 0M520 45q16-20 32 0q16-20 32 0" fill="none" stroke="#54708a" stroke-width="7" stroke-linecap="round"/>
-    <path d="M670 40a26 26 0 0 1 6-51a36 36 0 0 1 68 4a24 24 0 0 1 4 47z" fill="#fff"/>`;
-  g.append(dessinerVehicule(vehicule));
-  return g;
+function image(sujet) {
+  // Un <svg> imbriqué, pour que le paysage soit coupé au bord du cadre.
+  const cadre = creer('svg', { viewBox: '200 -60 600 600', width: COTE, height: COTE });
+  const ciel = creer('g');
+  ciel.innerHTML = `<circle cx="262" cy="0" r="38" fill="#ffc82e"/><path d="M262-56v-6M262 54v-10M318 0h-10M302-40l-7 7M302 40l-7-7M222 40l7-7" stroke="#ffc82e" stroke-width="8" stroke-linecap="round"/>
+    <path d="M440-20q20-24 40 0q20-24 40 0M530 20q16-20 32 0q16-20 32 0" fill="none" stroke="#54708a" stroke-width="7" stroke-linecap="round"/>`;
+  cadre.append(paysage(sujet.sol), ciel, dessinerSujet(sujet));
+  return cadre;
 }
 
-/** Aperçu : l'image du véhicule avec le quadrillage de la découpe. */
-function apercu(vehicule, { colonnes, rangees }) {
+/** Aperçu : l'image du sujet avec le quadrillage de la découpe. */
+function apercu(sujet, { colonnes, rangees }) {
   const svg = creer('svg', { viewBox: `0 0 ${COTE} ${COTE}` });
   let traits = '';
   for (let c = 1; c < colonnes; c++) traits += `M${(COTE * c) / colonnes} 0V${COTE}`;
   for (let r = 1; r < rangees; r++) traits += `M0 ${(COTE * r) / rangees}H${COTE}`;
-  svg.append(image(vehicule), creer('path', { d: traits, stroke: '#2d3440', 'stroke-width': 10 }));
+  svg.append(image(sujet), creer('path', { d: traits, stroke: '#2d3440', 'stroke-width': 10 }));
   return svg;
 }
 
-function jouer(zone, { vehicule, colonnes, rangees }, { apres, finir }) {
+function jouer(zone, { sujet, colonnes, rangees }, { apres, finir }) {
   const svg = creer('svg', { viewBox: '0 0 1000 700' });
   zone.append(svg);
 
   const plateau = creer('g', { transform: `translate(${PLATEAU.x} ${PLATEAU.y})` });
   const modele = creer('g', { opacity: 0.3 });
-  modele.append(image(vehicule));
+  modele.append(image(sujet));
   plateau.append(
     creer('rect', { x: -12, y: -12, width: COTE + 24, height: COTE + 24, rx: 20, fill: '#fff' }),
     modele,
@@ -69,7 +67,7 @@ function jouer(zone, { vehicule, colonnes, rangees }, { apres, finir }) {
     decoupe.append(creer('path', { d }));
     const morceau = creer('g', { 'clip-path': `url(#piece-${i})` });
     const fond = creer('g', { transform: `translate(${-piece.x} ${-piece.y})` });
-    fond.append(image(vehicule));
+    fond.append(image(sujet));
     morceau.append(fond);
     const g = creer('g');
     g.append(decoupe, morceau, creer('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 5 }));
@@ -97,9 +95,9 @@ function jouer(zone, { vehicule, colonnes, rangees }, { apres, finir }) {
   });
 
   function terminer() {
-    plateau.append(image(vehicule)); // image entière, sans les traits de découpe
+    plateau.append(image(sujet)); // image entière, sans les traits de découpe
     sons.feter();
-    dire(`Bravo ! C'est ${vehicule.nom} !`);
+    dire(`Bravo ! C'est ${sujet.nom} !`);
     apres(4500, finir);
   }
 }
@@ -113,13 +111,14 @@ export const puzzle = {
   nom: 'Le puzzle',
   icone,
   demarrer: jeuAvecChoix({
-    consigne: 'Choisis un véhicule !',
-    options: vehicules.map((vehicule) => ({
-      nom: vehicule.nom,
-      image: () => vignette(vehicule),
+    consigne: 'Quel puzzle veux-tu faire ?',
+    options: parTheme((sujet) => ({
+      nom: sujet.nom,
+      image: () => vignette(sujet),
       suite: {
         consigne: 'Combien de morceaux ?',
-        options: niveaux.map((niveau) => ({ ...niveau, vehicule, image: () => apercu(vehicule, niveau) })),
+        reglage: true,
+        options: niveaux.map((niveau) => ({ ...niveau, sujet, image: () => apercu(sujet, niveau) })),
       },
     })),
     jouer,

@@ -1,48 +1,56 @@
-// Réseau d'abord, cache en secours : toujours à jour en ligne, jouable hors ligne.
-const CACHE = 'jaux-v3';
-// tests/sw.test.js vérifie que cette liste est complète.
+// Hors ligne : chaque version du jeu est mise en cache en entier, puis servie telle quelle.
+// Une mise à jour s'installe en arrière-plan et prend effet quand le jeu est fermé puis
+// rouvert : on ne mélange jamais des fichiers de deux versions.
+// Bloc écrit par `npm run version-sw`.
+const VERSION = '409356d4c9e6';
 const FICHIERS = [
   './',
-  'index.html',
-  'manifest.webmanifest',
   'css/style.css',
-  'icones/icone.svg',
   'icones/icone-180.png',
   'icones/icone-512.png',
-  'js/main.js',
+  'icones/icone.svg',
+  'index.html',
   'js/core/audio.js',
   'js/core/choix.js',
   'js/core/dessin.js',
   'js/core/glisser.js',
   'js/core/melanger.js',
-  'js/core/vehicules.js',
+  'js/core/sujets/dinosaures.js',
+  'js/core/sujets/ferme.js',
+  'js/core/sujets/index.js',
+  'js/core/sujets/outils.js',
+  'js/core/sujets/vehicules.js',
+  'js/core/sujets/voitures.js',
   'js/core/voix.js',
-  'js/jeux/index.js',
+  'js/jeux/dessin/index.js',
+  'js/jeux/dessin/logique.js',
   'js/jeux/formes/index.js',
   'js/jeux/formes/logique.js',
+  'js/jeux/index.js',
   'js/jeux/memory/index.js',
   'js/jeux/memory/logique.js',
   'js/jeux/puzzle/index.js',
   'js/jeux/puzzle/logique.js',
+  'js/main.js',
+  'manifest.webmanifest',
 ];
+// Fin du bloc.
+const CACHE = `jaux-${VERSION}`;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+  // `reload` : ignorer le cache HTTP du navigateur, qui pourrait être périmé.
+  const requetes = FICHIERS.map((f) => new Request(f, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(requetes)));
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys()
-    .then((noms) => Promise.all(noms.filter((n) => n.startsWith('jaux-') && n !== CACHE).map((n) => caches.delete(n))))
-    .then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((noms) =>
+    Promise.all(noms.filter((n) => n.startsWith('jaux-') && n !== CACHE).map((n) => caches.delete(n)))));
 });
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((reponse) => {
-    if (reponse.ok) {
-      const copie = reponse.clone();
-      e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copie)));
-    }
-    return reponse;
-  }).catch(async () => (await caches.match(e.request)) ?? Response.error()));
+  e.respondWith(caches.open(CACHE)
+    .then((c) => c.match(e.request, { ignoreSearch: true }))
+    .then((reponse) => reponse ?? fetch(e.request)));
 });

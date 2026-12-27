@@ -25,13 +25,16 @@ Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le proj
   (`speechSynthesis`, fr-FR), pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
 - `js/core/choix.js` (`jeuAvecChoix`) fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix, et gère
   retour, sous-menus (`suite`) et minuteries : dans un jeu, utiliser son `apres` plutôt que `setTimeout`.
-- `js/core/vehicules.js` décrit les véhicules (pièces géométriques + décor) ; `dessin.js` les affiche. Un véhicule
-  ajouté ici apparaît dans tous les jeux.
+- `js/core/sujets/` contient les dessins (pièces géométriques pour Formes + illustration pour tout le reste), par thème ; `dessin.js` les affiche.
+  Un sujet ajouté à un thème, ou un thème ajouté à `index.js`, apparaît dans tous les jeux. Le format et les limites
+  de placement sont décrits dans `sujets/index.js` et vérifiés par `tests/sujets.test.js`.
+- `parTheme` (dans `choix.js`) fournit les menus « thème puis image » aux jeux.
 - Chaque jeu sépare ses règles pures, testées sans DOM (`logique.js`), de l'affichage (`index.js`).
 
 ## Pièges
 
-- Tout nouveau fichier de `js/`, `css/` ou `icones/` doit être ajouté à `FICHIERS` dans `sw.js`, sinon il manque
-  hors ligne (un test le vérifie).
-- Le service worker n'est actif qu'en HTTPS ou sur `localhost`, donc pas via l'adresse Wi-Fi du serveur local.
+- Après toute modification de `js/`, `css/`, `icones/` ou `index.html`, lancer `npm run version-sw` : il met à jour la
+  liste et la version dans `sw.js`. Sans cela les iPad gardent l'ancienne version (un test le vérifie).
+- Le service worker n'est actif qu'en HTTPS, ou sur `http://localhost:8080/?sw` pour l'essayer. Il sert une version
+  entière depuis le cache ; une mise à jour apparaît après avoir fermé puis rouvert le jeu.
 - iOS n'autorise le son qu'après un premier geste (`reveillerAudio`).

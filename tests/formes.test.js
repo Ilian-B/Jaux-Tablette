@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { melanger } from '../js/core/melanger.js';
-import { rangerBac, trouverEmplacement, TOLERANCE } from '../js/jeux/formes/logique.js';
-import { vehicules } from '../js/core/vehicules.js';
+import { trouverEmplacement, TOLERANCE } from '../js/jeux/formes/logique.js';
 
 const rond = (x, y = 0) => ({ forme: 'rond', couleur: 'noir', x, y, l: 100, h: 100 });
 
@@ -25,17 +24,4 @@ test('melanger conserve les éléments sans modifier la liste', () => {
   const liste = [1, 2, 3, 4];
   assert.deepEqual(melanger(liste).sort(), liste);
   assert.deepEqual(liste, [1, 2, 3, 4]);
-});
-
-test('chaque véhicule tient dans la scène et dans le bac', () => {
-  for (const { nom, pieces } of vehicules) {
-    for (const p of pieces) {
-      assert.ok(p.x - p.l / 2 >= 0 && p.x + p.l / 2 <= 1000, nom);
-      assert.ok(p.y - p.h / 2 >= 0 && p.y + p.h / 2 <= 440, nom);
-    }
-    rangerBac(pieces, 1000, 585, 180).forEach(({ echelle }, i) => {
-      assert.ok(pieces[i].l * echelle <= 1000 / pieces.length, nom);
-      assert.ok(pieces[i].h * echelle <= 180, nom);
-    });
-  }
 });

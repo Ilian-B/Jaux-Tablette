@@ -1,26 +1,26 @@
 import { jeux } from './jeux/index.js';
 import { reveillerAudio } from './core/audio.js';
+import { grille } from './core/choix.js';
 import { seTaire } from './core/voix.js';
 
 const ecran = document.getElementById('ecran');
 let jeuEnCours = null;
+
+function iconeDe(jeu) {
+  const modele = document.createElement('template');
+  modele.innerHTML = jeu.icone;
+  return modele.content.firstElementChild;
+}
 
 function afficherAccueil() {
   jeuEnCours?.quitter();
   jeuEnCours = null;
   seTaire();
 
-  const accueil = document.createElement('div');
-  accueil.className = 'accueil';
-  for (const jeu of jeux) {
-    const tuile = document.createElement('button');
-    tuile.className = 'tuile';
-    tuile.setAttribute('aria-label', jeu.nom);
-    tuile.innerHTML = jeu.icone;
-    tuile.addEventListener('click', () => lancer(jeu));
-    accueil.append(tuile);
-  }
-  ecran.replaceChildren(accueil);
+  ecran.replaceChildren(grille(
+    jeux.map((jeu) => ({ nom: jeu.nom, image: () => iconeDe(jeu), jeu })),
+    ({ jeu }) => lancer(jeu),
+  ));
 }
 
 function lancer(jeu) {
@@ -45,8 +45,14 @@ document.addEventListener('pointerup', reveillerAudio);
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
+// Hors ligne une fois en ligne (HTTPS). En local, pas de cache : on voit toujours la dernière
+// version ; ajouter ?sw à l'adresse pour essayer le mode hors ligne sur localhost.
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Hors ligne indisponible', e));
+  if (location.protocol === 'https:' || location.search === '?sw') {
+    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Hors ligne indisponible', e));
+  } else {
+    navigator.serviceWorker.getRegistrations().then((liste) => liste.forEach((r) => r.unregister()));
+  }
 }
 
 afficherAccueil();

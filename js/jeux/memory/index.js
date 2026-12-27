@@ -1,7 +1,7 @@
 import { sons } from '../../core/audio.js';
 import { jeuAvecChoix } from '../../core/choix.js';
-import { creer, vignette } from '../../core/dessin.js';
-import { vehicules } from '../../core/vehicules.js';
+import { creer, vignette, vignetteTheme } from '../../core/dessin.js';
+import { themes } from '../../core/sujets/index.js';
 import { dire } from '../../core/voix.js';
 import { cacher, creerPartie, retourner } from './logique.js';
 
@@ -34,19 +34,19 @@ function apercu({ colonnes, rangees }) {
   return svg;
 }
 
-function jouer(zone, { paires, colonnes, rangees }, { apres, finir }) {
-  const partie = creerPartie(vehicules, paires);
+function jouer(zone, { theme, paires, colonnes, rangees }, { apres, finir }) {
+  const partie = creerPartie(theme.sujets, paires);
   const tapis = document.createElement('div');
   tapis.className = 'memory';
   tapis.style.setProperty('--grand', colonnes);
   tapis.style.setProperty('--petit', rangees);
 
-  const cartes = partie.cartes.map((vehicule, i) => {
+  const cartes = partie.cartes.map((sujet, i) => {
     const carte = document.createElement('button');
     carte.className = 'carte';
     carte.setAttribute('aria-label', 'Carte');
     carte.innerHTML = `<div class="dos">${dos}</div><div class="face"></div>`;
-    carte.lastChild.append(vignette(vehicule));
+    carte.lastChild.append(vignette(sujet));
     // pointerdown : réagit même si le doigt glisse un peu.
     carte.addEventListener('pointerdown', () => toucher(i));
     tapis.append(carte);
@@ -85,7 +85,14 @@ export const memory = {
   icone,
   demarrer: jeuAvecChoix({
     consigne: 'Trouve les images pareilles !',
-    options: niveaux.map((niveau) => ({ ...niveau, image: () => apercu(niveau) })),
+    options: themes.map((theme) => ({
+      nom: theme.nom,
+      image: () => vignetteTheme(theme),
+      suite: {
+        consigne: 'Combien de cartes ?',
+        options: niveaux.map((niveau) => ({ ...niveau, theme, image: () => apercu(niveau) })),
+      },
+    })),
     jouer,
   }),
 };

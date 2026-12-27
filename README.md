@@ -3,7 +3,7 @@
 Des jeux gratuits et adaptés aux enfants de 3-4 ans, pour iPad. Le constat de
 départ : les jeux existants sont payants ou trop limités.
 
-Usage familial d'abord. Univers : véhicules et pompiers.
+Usage familial d'abord. Images : véhicules, animaux de la ferme, dinosaures et voitures.
 
 ## Principes de jeu
 
@@ -15,10 +15,10 @@ Usage familial d'abord. Univers : véhicules et pompiers.
 
 ## Jeux
 
-- [x] Formes : choisir un véhicule et l'assembler
-- [x] Memory : retrouver les paires de véhicules (3, 4 ou 6 paires)
-- [ ] Dessin et coloriage
-- [x] Puzzle : reconstituer l'image d'un véhicule (4, 6 ou 9 morceaux)
+- [x] Formes : assembler des formes, qui se transforment en image
+- [x] Memory : retrouver les paires d'images (3, 4 ou 6 paires)
+- [x] Dessin libre et coloriage, avec dix couleurs
+- [x] Puzzle : reconstituer une image (4, 6 ou 9 morceaux)
 
 ## Lancer
 
