@@ -4,5 +4,6 @@
 // `retour` (facultatif) remonte d'un écran dans le jeu ; false = aller à l'accueil.
 import { formes } from './formes/index.js';
 import { memory } from './memory/index.js';
+import { puzzle } from './puzzle/index.js';
 
-export const jeux = [formes, memory];
+export const jeux = [formes, memory, puzzle];

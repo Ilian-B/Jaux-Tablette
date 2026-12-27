@@ -1,7 +1,7 @@
 import { sons } from '../../core/audio.js';
 import { jeuAvecChoix } from '../../core/choix.js';
 import { creer, dessiner, dessinerDecor, peindre, vignette } from '../../core/dessin.js';
-import { rendreGlissable } from '../../core/glisser.js';
+import { ajouterPiece } from '../../core/glisser.js';
 import { melanger } from '../../core/melanger.js';
 import { vehicules } from '../../core/vehicules.js';
 import { dire } from '../../core/voix.js';
@@ -9,7 +9,6 @@ import { rangerBac, trouverEmplacement } from './logique.js';
 
 const LARGEUR = 1000;
 const HAUTEUR = 700;
-const TAILLE_TACTILE_MIN = 130;
 
 const NOMS = {
   rond: 'le rond', 'carré': 'le carré', rectangle: 'le rectangle',
@@ -40,57 +39,19 @@ function jouer(zone, { vehicule }, { apres, finir }) {
 
   const pieces = melanger(vehicule.pieces);
   const places = rangerBac(pieces, LARGEUR, 585, 180);
-  pieces.forEach((p, i) => ajouterPiece(p, places[i]));
-
-  function ajouterPiece(p, place) {
-    const element = creer('g', { class: 'piece' });
-    // Zone tactile invisible, élargie pour les petites pièces.
-    const tl = Math.max(p.l, TAILLE_TACTILE_MIN / place.echelle);
-    const th = Math.max(p.h, TAILLE_TACTILE_MIN / place.echelle);
-    element.append(
-      creer('rect', { x: -tl / 2, y: -th / 2, width: tl, height: th, fill: 'transparent' }),
-      peindre(p),
-    );
-    svg.append(element);
-
-    let { x, y } = place;
-    let decalage = { x: 0, y: 0 };
-    const poser = (echelle) => {
-      element.style.transform = `translate(${x}px, ${y}px) scale(${echelle})`;
-    };
-    poser(place.echelle);
-
-    rendreGlissable(element, svg, {
-      debut(doigt) {
-        element.classList.remove('revient');
-        svg.append(element); // au premier plan
-        decalage = { x: x - doigt.x, y: y - doigt.y };
-        poser(1);
-        sons.prendre();
-      },
-      bouge(doigt) {
-        x = doigt.x + decalage.x;
-        y = doigt.y + decalage.y;
-        poser(1);
-      },
-      fin() {
-        const i = trouverEmplacement(p, x, y, vehicule.pieces, occupes);
-        if (i >= 0) {
-          occupes.add(i);
-          element.remove();
-          trous[i].replaceChildren(peindre(p));
-          sons.reussir();
-          if (occupes.size === vehicule.pieces.length) terminer();
-          else dire(NOMS[p.forme]);
-        } else {
-          // Pas de son d'échec : la pièce rentre simplement dans le bac.
-          ({ x, y } = place);
-          element.classList.add('revient');
-          poser(place.echelle);
-        }
-      },
-    });
-  }
+  pieces.forEach((p, n) => ajouterPiece(svg, {
+    contenu: peindre(p), l: p.l, h: p.h, place: places[n],
+    lacher(x, y) {
+      const i = trouverEmplacement(p, x, y, vehicule.pieces, occupes);
+      if (i < 0) return false;
+      occupes.add(i);
+      trous[i].replaceChildren(peindre(p));
+      sons.reussir();
+      if (occupes.size === vehicule.pieces.length) terminer();
+      else dire(NOMS[p.forme]);
+      return true;
+    },
+  }));
 
   function terminer() {
     dessin.append(dessinerDecor(vehicule));

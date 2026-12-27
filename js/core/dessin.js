@@ -29,14 +29,22 @@ export function dessinerDecor(vehicule) {
   return decor;
 }
 
+export function dessinerVehicule(vehicule) {
+  const g = creer('g');
+  g.append(
+    ...vehicule.pieces.map((p) => peindre(p, { transform: `translate(${p.x} ${p.y})` })),
+    dessinerDecor(vehicule),
+  );
+  return g;
+}
+
 /** Image carrée du véhicule terminé. */
 export function vignette(vehicule) {
   const svg = creer('svg', { viewBox: '100 -140 800 800' });
   svg.append(
     creer('rect', { x: 100, y: -140, width: 800, height: 800, fill: '#bfe6f7' }),
     creer('rect', { x: 100, y: 425, width: 800, height: 235, fill: vehicule.sol }),
-    ...vehicule.pieces.map((p) => peindre(p, { transform: `translate(${p.x} ${p.y})` })),
-    dessinerDecor(vehicule),
+    dessinerVehicule(vehicule),
   );
   return svg;
 }

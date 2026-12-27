@@ -22,11 +22,11 @@ Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le proj
   minuteries ; `main.js` retire le DOM et coupe la voix. `retour`, facultatif, est appelé par le bouton maison pour
   remonter d'un écran dans le jeu ; s'il renvoie `false`, on revient à l'accueil.
 - `js/core/` contient ce que les jeux partagent : sons synthétisés (WebAudio, aucun fichier audio), voix
-  (`speechSynthesis`, fr-FR), glisser-déposer SVG en coordonnées du viewBox.
+  (`speechSynthesis`, fr-FR), pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
 - `js/core/choix.js` (`jeuAvecChoix`) fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix, et gère
-  retour et minuteries : dans un jeu, utiliser son `apres` plutôt que `setTimeout`.
+  retour, sous-menus (`suite`) et minuteries : dans un jeu, utiliser son `apres` plutôt que `setTimeout`.
 - `js/core/vehicules.js` décrit les véhicules (pièces géométriques + décor) ; `dessin.js` les affiche. Un véhicule
-  ajouté ici apparaît à la fois dans Formes et dans Memory.
+  ajouté ici apparaît dans tous les jeux.
 - Chaque jeu sépare ses règles pures, testées sans DOM (`logique.js`), de l'affichage (`index.js`).
 
 ## Pièges

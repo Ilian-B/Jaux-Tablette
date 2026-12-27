@@ -13,7 +13,6 @@ const dos = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e2
   + `<path d="${FLAMME}" fill="#ffc82e"/><circle cx="50" cy="66" r="13" fill="#ff8a2b"/></svg>`;
 
 const niveaux = [
-  { nom: 'deux paires', paires: 2, colonnes: 2, rangees: 2 },
   { nom: 'trois paires', paires: 3, colonnes: 3, rangees: 2 },
   { nom: 'quatre paires', paires: 4, colonnes: 4, rangees: 2 },
   { nom: 'six paires', paires: 6, colonnes: 4, rangees: 3 },

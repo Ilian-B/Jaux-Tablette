@@ -16,9 +16,9 @@ Usage familial d'abord. Univers : véhicules et pompiers.
 ## Jeux
 
 - [x] Formes : choisir un véhicule et l'assembler
-- [x] Memory : retrouver les paires de véhicules (2, 3, 4 ou 6 paires)
+- [x] Memory : retrouver les paires de véhicules (3, 4 ou 6 paires)
 - [ ] Dessin et coloriage
-- [ ] Puzzle
+- [x] Puzzle : reconstituer l'image d'un véhicule (4, 6 ou 9 morceaux)
 
 ## Lancer
 

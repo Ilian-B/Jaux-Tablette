@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours : toujours à jour en ligne, jouable hors ligne.
-const CACHE = 'jaux-v2';
+const CACHE = 'jaux-v3';
 // tests/sw.test.js vérifie que cette liste est complète.
 const FICHIERS = [
   './',
@@ -22,6 +22,8 @@ const FICHIERS = [
   'js/jeux/formes/logique.js',
   'js/jeux/memory/index.js',
   'js/jeux/memory/logique.js',
+  'js/jeux/puzzle/index.js',
+  'js/jeux/puzzle/logique.js',
 ];
 
 self.addEventListener('install', (e) => {
