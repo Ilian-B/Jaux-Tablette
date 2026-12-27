@@ -1,0 +1,35 @@
+# Jaux Tablette
+
+Des jeux gratuits et adaptés aux enfants de 3-4 ans, pour iPad. Le constat de
+départ : les jeux existants sont payants ou trop limités.
+
+Usage familial d'abord. Univers : véhicules et pompiers.
+
+## Principes de jeu
+
+- **Rien à lire** : consignes et encouragements passent par la voix et l'image.
+- **Pas d'échec** : ni score, ni chrono, ni son d'erreur. Une pièce mal posée revient à sa place.
+- **Gestes simples** : toucher ou glisser, avec de grandes cibles et une visée tolérante.
+- **L'enfant choisit** : les niveaux sont des images à toucher, rangées du plus simple au plus riche.
+- **Aucune publicité, aucun achat, aucun lien sortant, aucune donnée collectée.**
+
+## Jeux
+
+- [x] Formes : choisir un véhicule et l'assembler
+- [x] Memory : retrouver les paires de véhicules (2, 3, 4 ou 6 paires)
+- [ ] Dessin et coloriage
+- [ ] Puzzle
+
+## Lancer
+
+Il faut Node.js ; il n'y a rien à installer.
+
+    npm start    # affiche l'adresse pour le Mac et pour l'iPad (même Wi-Fi)
+    npm test
+
+Sur l'iPad : ouvrir l'adresse dans Safari, puis Partager > Sur l'écran d'accueil.
+
+Le mode hors ligne demande HTTPS. Il ne marche donc pas avec l'adresse Wi-Fi
+locale : il faudra mettre les fichiers sur un hébergement statique en HTTPS.
+
+Pour empêcher l'enfant de quitter le jeu : Réglages > Accessibilité > Accès guidé.

@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #bfe6f7;
+}
+
+/* Un enfant pose toute la main : ni zoom, ni sélection, ni menu contextuel. */
+body {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#ecran { position: absolute; inset: 0; }
+
+.accueil {
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+}
+
+.tuile {
+  width: min(38vw, 38vh);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 10px solid #fff;
+  border-radius: 40px;
+  background: #fff;
+  overflow: hidden;
+}
+.tuile:active { transform: scale(.95); }
+.tuile svg { width: 100%; height: 100%; display: block; }
+
+.jeu, .jeu > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.retour {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  width: 80px;
+  height: 80px;
+  padding: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.retour svg { width: 100%; height: 100%; display: block; }
+
+.piece { cursor: grab; }
+.piece.revient { transition: transform .3s ease-out; }
+.vehicule.part { transition: transform 2.2s ease-in; transform: translateX(1400px); }
+.vehicule.decolle { transition: transform 2.2s ease-in; transform: translateY(-1200px); }
+
+/* Écran de choix à plus de trois images : quatre par rangée. */
+.petites { gap: 32px; }
+.petites .tuile { width: min(20vw, 36vh); border-width: 8px; }
+
+/* --grand cartes sur le grand côté de l'écran, --petit sur l'autre ;
+   224px réservés sur le grand côté pour ne pas passer sous le bouton maison. */
+.memory {
+  --ecart: 20px;
+  --carte: min(
+    (100vmax - 224px - (var(--grand) - 1) * var(--ecart)) / var(--grand),
+    (100vmin - 48px - (var(--petit) - 1) * var(--ecart)) / var(--petit),
+    300px
+  );
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--grand), var(--carte));
+  grid-auto-rows: var(--carte);
+  gap: var(--ecart);
+  align-content: center;
+  justify-content: center;
+}
+@media (orientation: portrait) {
+  .memory { grid-template-columns: repeat(var(--petit), var(--carte)); }
+}
+
+.carte { position: relative; padding: 0; border: 0; background: none; }
+.dos, .face {
+  position: absolute;
+  inset: 0;
+  border: 8px solid #fff;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  animation: retourner .25s ease-out;
+}
+.dos svg, .face svg { display: block; width: 100%; height: 100%; }
+/* display plutôt qu'une rotation 3D : la face cachée ne peut jamais transparaître. */
+.face, .carte.visible .dos { display: none; }
+.carte.visible .face { display: block; }
+@keyframes retourner { from { transform: scaleX(0); } }
