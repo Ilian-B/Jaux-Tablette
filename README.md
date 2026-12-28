@@ -37,3 +37,7 @@ Le mode hors ligne demande HTTPS. Il ne marche donc pas avec l'adresse Wi-Fi
 locale : il faudra mettre les fichiers sur un hébergement statique en HTTPS.
 
 Pour empêcher l'enfant de quitter le jeu : Réglages > Accessibilité > Accès guidé.
+
+## Crédits
+
+Cris d'animaux : enregistrements libres de Wikimedia Commons, voir `sons/CREDITS.md`.

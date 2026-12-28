@@ -19,8 +19,8 @@ Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le proj
 
 - `js/main.js` affiche l'accueil et la navigation (maison = accueil, flèche = écran précédent), et lance les jeux du
   registre `js/jeux/index.js`, où est décrit le contrat d'un jeu.
-- `js/core/` contient ce que les jeux partagent : sons et cris synthétisés (WebAudio, aucun fichier audio ; pas de voix,
-  à la demande de l'utilisateur) et pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
+- `js/core/` contient ce que les jeux partagent : petits sons synthétisés, cris d'animaux enregistrés (`cris.js` + `sons/` ;
+  pas de voix ni de cris synthétiques, à la demande de l'utilisateur) et pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
 - `js/core/choix.js` (`jeuAvecChoix`) fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix, et gère
   retour, sous-menus (`suite`) et minuteries : dans un jeu, utiliser son `apres` plutôt que `setTimeout`.
 - `js/core/sujets/` contient les dessins (pièces géométriques pour Formes + illustration pour tout le reste), par thème ; `dessin.js` les affiche.
@@ -31,7 +31,8 @@ Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le proj
 
 ## Pièges
 
-- Après toute modification de `js/`, `css/`, `icones/` ou `index.html`, lancer `npm run version-sw` : il met à jour la
+- Un son ajouté dans `sons/` doit être libre et avoir sa ligne dans `sons/CREDITS.md` (un test le vérifie).
+- Après toute modification de `js/`, `css/`, `icones/`, `sons/` ou `index.html`, lancer `npm run version-sw` : il met à jour la
   liste et la version dans `sw.js`. Sans cela les iPad gardent l'ancienne version (un test le vérifie).
 - Le service worker n'est actif qu'en HTTPS, ou sur `http://localhost:8080/?sw` pour l'essayer. Il sert une version
   entière depuis le cache ; une mise à jour apparaît après avoir fermé puis rouvert le jeu.

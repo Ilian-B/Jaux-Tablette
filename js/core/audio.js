@@ -1,11 +1,32 @@
-// Sons synthétisés : aucun fichier à charger, aucun droit d'auteur à gérer.
-import { CRIS, jouerCri } from './cris.js';
+// Petits sons synthétisés, et cris d'animaux enregistrés.
+import { CRIS } from './cris.js';
 
 let contexte = null;
 let criEnCours = null;
 
+// Fichiers chargés dès le départ, décodés au premier geste : le cri part ensuite sans délai.
+const fichiers = new Map([...new Set(Object.values(CRIS).map((c) => c.fichier))].map((nom) => [
+  nom,
+  fetch(new URL(`../../sons/${nom}.m4a`, import.meta.url)).then((r) => {
+    if (!r.ok) throw new Error(`${nom} : ${r.status}`);
+    return r.arrayBuffer();
+  }).catch((e) => console.warn('Cri indisponible', e)),
+]));
+const enregistrements = new Map();
+
+function decoder() {
+  for (const [nom, donnees] of fichiers) {
+    donnees.then((d) => d && contexte.decodeAudioData(d))
+      .then((son) => { if (son) enregistrements.set(nom, son); })
+      .catch((e) => console.warn('Cri illisible', nom, e));
+  }
+}
+
 export function reveillerAudio() {
-  contexte ??= new AudioContext();
+  if (!contexte) {
+    contexte = new AudioContext();
+    decoder();
+  }
   if (contexte.state !== 'running') contexte.resume().catch(() => {});
 }
 
@@ -39,11 +60,16 @@ export function couperCri() {
 /** Cri du sujet, s'il en a un ; renvoie false sinon. */
 export function crier(sujet) {
   couperCri();
-  if (!CRIS[sujet.cri]) return false;
-  if (contexte?.state === 'running') {
+  const cri = CRIS[sujet.cri];
+  if (!cri) return false;
+  const son = enregistrements.get(cri.fichier);
+  if (contexte?.state === 'running' && son) {
+    const source = contexte.createBufferSource();
+    source.buffer = son;
+    source.playbackRate.value = cri.vitesse;
     criEnCours = contexte.createGain();
-    criEnCours.connect(contexte.destination);
-    jouerCri(contexte, criEnCours, sujet.cri, contexte.currentTime + 0.02);
+    source.connect(criEnCours).connect(contexte.destination);
+    source.start();
   }
   return true;
 }

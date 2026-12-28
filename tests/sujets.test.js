@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { themes } from '../js/core/sujets/index.js';
 import { CRIS } from '../js/core/cris.js';
 import { rangerBac } from '../js/jeux/formes/logique.js';
@@ -39,8 +40,11 @@ test('deux pièces de même forme et couleur sont identiques ou de tailles bien 
   }
 });
 
-test('chaque animal a un cri qui existe', () => {
-  const animaux = themes.filter((t) => /animaux|dinosaures|mer/.test(t.nom));
-  assert.equal(animaux.length, 4);
-  for (const { cri, nom } of animaux.flatMap((t) => t.sujets)) assert.ok(CRIS[cri], nom);
+test('chaque cri a son enregistrement et son crédit', () => {
+  const credits = readFileSync(new URL('../sons/CREDITS.md', import.meta.url), 'utf8');
+  for (const { cri, nom } of sujets) if (cri) assert.ok(CRIS[cri], nom);
+  for (const { fichier } of Object.values(CRIS)) {
+    assert.ok(existsSync(new URL(`../sons/${fichier}.m4a`, import.meta.url)), fichier);
+    assert.ok(credits.includes(`| ${fichier} |`), `crédit : ${fichier}`);
+  }
 });

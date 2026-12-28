@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 const racine = fileURLToPath(new URL('..', import.meta.url));
 
 export function calculer() {
-  const fichiers = ['css', 'icones', 'js'].flatMap((dossier) =>
+  const fichiers = ['css', 'icones', 'js', 'sons'].flatMap((dossier) =>
     readdirSync(`${racine}${dossier}`, { recursive: true, withFileTypes: true })
-      .filter((f) => f.isFile() && !f.name.startsWith('.'))
+      .filter((f) => f.isFile() && !f.name.startsWith('.') && !f.name.endsWith('.md'))
       .map((f) => `${f.parentPath}/${f.name}`.slice(racine.length)));
   fichiers.push('index.html', 'manifest.webmanifest');
   fichiers.sort();

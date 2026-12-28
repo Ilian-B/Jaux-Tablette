@@ -25,7 +25,6 @@ export const mer = [
   },
   {
     nom: 'le poisson',
-    cri: 'bulles',
     sol: FOND_MARIN,
     pieces: [
       { forme: 'triangle', couleur: JAUNE, x: 290, y: 230, l: 150, h: 200 },
@@ -44,7 +43,6 @@ export const mer = [
   },
   {
     nom: 'la pieuvre',
-    cri: 'bulles',
     sol: FOND_MARIN,
     pieces: [
       { forme: 'rectangle', couleur: ROSE, x: 370, y: 345, l: 54, h: 150 },
@@ -64,7 +62,6 @@ export const mer = [
   },
   {
     nom: 'la tortue',
-    cri: 'bulles',
     sol: FOND_MARIN,
     pieces: [
       { forme: 'ovale', couleur: VERT_CLAIR, x: 370, y: 360, l: 140, h: 76 },
@@ -86,7 +83,6 @@ export const mer = [
   },
   {
     nom: 'le crabe',
-    cri: 'bulles',
     sol: FOND_MARIN,
     pieces: [
       { forme: 'rond', couleur: ORANGE, x: 290, y: 150, l: 130, h: 130 },
@@ -106,7 +102,6 @@ export const mer = [
   },
   {
     nom: 'le requin',
-    cri: 'bulles',
     sol: FOND_MARIN,
     pieces: [
       { forme: 'triangle', couleur: BLEU, x: 270, y: 190, l: 130, h: 140 },

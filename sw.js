@@ -2,7 +2,7 @@
 // Une mise à jour s'installe en arrière-plan et prend effet quand le jeu est fermé puis
 // rouvert : on ne mélange jamais des fichiers de deux versions.
 // Bloc écrit par `npm run version-sw`.
-const VERSION = 'e60b093d0000';
+const VERSION = 'c4ff1c707581';
 const FICHIERS = [
   './',
   'css/style.css',
@@ -43,6 +43,18 @@ const FICHIERS = [
   'js/jeux/puzzle/logique.js',
   'js/main.js',
   'manifest.webmanifest',
+  'sons/baleine.m4a',
+  'sons/canard.m4a',
+  'sons/cheval.m4a',
+  'sons/cochon.m4a',
+  'sons/crocodile.m4a',
+  'sons/elephant.m4a',
+  'sons/lion.m4a',
+  'sons/mouton.m4a',
+  'sons/ours.m4a',
+  'sons/poule.m4a',
+  'sons/singe.m4a',
+  'sons/vache.m4a',
 ];
 // Fin du bloc.
 const CACHE = `jaux-${VERSION}`;

@@ -30,7 +30,7 @@ export const sauvages = [
   },
   {
     nom: "l'ours",
-    cri: 'grognement',
+    cri: 'ours',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: BRUN_FONCE, x: 340, y: 375, l: 62, h: 110 },
@@ -52,7 +52,7 @@ export const sauvages = [
   },
   {
     nom: 'le crocodile',
-    cri: 'grognement',
+    cri: 'crocodile',
     sol: SAVANE,
     pieces: [
       { forme: 'rectangle', couleur: VERT_FONCE, x: 330, y: 395, l: 54, h: 70 },
@@ -75,7 +75,6 @@ export const sauvages = [
   },
   {
     nom: 'la girafe',
-    cri: 'girafe',
     sol: SAVANE,
     pieces: [
       { forme: 'rectangle', couleur: JAUNE, x: 330, y: 365, l: 46, h: 130 },
