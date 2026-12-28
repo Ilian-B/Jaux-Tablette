@@ -18,6 +18,9 @@ Usage familial d'abord. Images : véhicules, voitures, chantier, animaux de la f
 
 - [x] Formes : assembler des formes, qui se transforment en image
 - [x] Memory : retrouver les paires d'images (3, 4 ou 6 paires)
+- [x] Ombres : poser chaque image sur son ombre (3, 4 ou 6)
+- [x] Qui fait ce bruit ? : retrouver l'animal qui crie, parmi 2, 3 ou 4
+- [x] Chemin : suivre la route du doigt, sur 8 parcours
 - [x] Dessin libre et coloriage, avec dix couleurs
 - [x] Puzzle : reconstituer une image (4, 6 ou 9 morceaux)
 

@@ -35,6 +35,19 @@ export function dessinerSujet(sujet) {
   return g;
 }
 
+/** Ombre chinoise du sujet : tout ce qui est peint prend la même couleur. */
+export function silhouette(sujet, couleur = '#54607a') {
+  const g = dessinerSujet(sujet);
+  for (const e of [g, ...g.querySelectorAll('*')]) {
+    for (const peinture of ['fill', 'stroke']) {
+      const valeur = e.getAttribute(peinture);
+      if (valeur && valeur !== 'none') e.setAttribute(peinture, couleur);
+      e.removeAttribute(`${peinture}-opacity`);
+    }
+  }
+  return g;
+}
+
 const touffe = (x, y, c) => `<path d="M${x - 4} ${y}l-9-22M${x} ${y}v-28M${x + 4} ${y}l9-22" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
 const SOLS = {
   [SAVANE]: [[240, 474], [420, 520], [600, 480], [760, 530], [300, 550]].map(([x, y]) => touffe(x, y, '#b08f35')).join(''),

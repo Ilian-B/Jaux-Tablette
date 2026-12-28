@@ -2,7 +2,7 @@
 // Une mise à jour s'installe en arrière-plan et prend effet quand le jeu est fermé puis
 // rouvert : on ne mélange jamais des fichiers de deux versions.
 // Bloc écrit par `npm run version-sw`.
-const VERSION = '3b5faa7f85e0';
+const VERSION = 'e60b093d0000';
 const FICHIERS = [
   './',
   'css/style.css',
@@ -25,6 +25,11 @@ const FICHIERS = [
   'js/core/sujets/sauvages.js',
   'js/core/sujets/vehicules.js',
   'js/core/sujets/voitures.js',
+  'js/jeux/bruits/index.js',
+  'js/jeux/bruits/logique.js',
+  'js/jeux/chemin/index.js',
+  'js/jeux/chemin/logique.js',
+  'js/jeux/chemin/parcours.js',
   'js/jeux/dessin/index.js',
   'js/jeux/dessin/logique.js',
   'js/jeux/formes/index.js',
@@ -32,6 +37,8 @@ const FICHIERS = [
   'js/jeux/index.js',
   'js/jeux/memory/index.js',
   'js/jeux/memory/logique.js',
+  'js/jeux/ombres/index.js',
+  'js/jeux/ombres/logique.js',
   'js/jeux/puzzle/index.js',
   'js/jeux/puzzle/logique.js',
   'js/main.js',
