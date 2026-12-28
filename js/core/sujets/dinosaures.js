@@ -6,6 +6,7 @@ import {
 export const dinosaures = [
   {
     nom: "l'œuf de dinosaure",
+    cri: 'bebe',
     sol: HERBE,
     pieces: [
       { forme: 'rond', couleur: VERT_CLAIR, x: 500, y: 120, l: 180, h: 180 },
@@ -25,6 +26,7 @@ export const dinosaures = [
   },
   {
     nom: 'le ptérodactyle',
+    cri: 'strident',
     sol: HERBE,
     depart: 'haut',
     pieces: [
@@ -47,6 +49,7 @@ export const dinosaures = [
   },
   {
     nom: 'le tyrannosaure',
+    cri: 'rugissement',
     sol: HERBE,
     pieces: [
       { forme: 'triangle', couleur: ROUGE, x: 345, y: 320, l: 190, h: 150 },
@@ -69,6 +72,7 @@ export const dinosaures = [
   },
   {
     nom: 'le tricératops',
+    cri: 'grave',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: VIOLET, x: 350, y: 380, l: 64, h: 100 }, { forme: 'rectangle', couleur: VIOLET, x: 510, y: 380, l: 64, h: 100 },
@@ -90,6 +94,7 @@ export const dinosaures = [
   },
   {
     nom: 'le stégosaure',
+    cri: 'grave',
     sol: HERBE,
     pieces: [
       { forme: 'triangle', couleur: ORANGE, x: 395, y: 135, l: 110, h: 130 },
@@ -111,6 +116,7 @@ export const dinosaures = [
   },
   {
     nom: 'le diplodocus',
+    cri: 'grave',
     sol: HERBE,
     pieces: [
       { forme: 'triangle', couleur: VERT, x: 290, y: 270, l: 160, h: 130 },

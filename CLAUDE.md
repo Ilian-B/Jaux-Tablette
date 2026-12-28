@@ -17,12 +17,10 @@ Les principes de jeu et la liste des jeux prévus sont dans `README.md` : tout n
 HTML/CSS/JS natif en modules ES, sans dépendance ni étape de build : les fichiers sont servis tels quels.
 Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le projet.
 
-- `js/main.js` affiche l'accueil et le bouton retour, et lance les jeux du registre `js/jeux/index.js`.
-- Contrat d'un jeu : `{ id, nom, icone, demarrer(zone) -> { quitter(), retour?() } }`. `quitter` arrête les
-  minuteries ; `main.js` retire le DOM et coupe la voix. `retour`, facultatif, est appelé par le bouton maison pour
-  remonter d'un écran dans le jeu ; s'il renvoie `false`, on revient à l'accueil.
-- `js/core/` contient ce que les jeux partagent : sons synthétisés (WebAudio, aucun fichier audio), voix
-  (`speechSynthesis`, fr-FR), pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
+- `js/main.js` affiche l'accueil et la navigation (maison = accueil, flèche = écran précédent), et lance les jeux du
+  registre `js/jeux/index.js`, où est décrit le contrat d'un jeu.
+- `js/core/` contient ce que les jeux partagent : sons et cris synthétisés (WebAudio, aucun fichier audio ; pas de voix,
+  à la demande de l'utilisateur) et pièces à glisser dans un SVG (`ajouterPiece`), en coordonnées du viewBox.
 - `js/core/choix.js` (`jeuAvecChoix`) fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix, et gère
   retour, sous-menus (`suite`) et minuteries : dans un jeu, utiliser son `apres` plutôt que `setTimeout`.
 - `js/core/sujets/` contient les dessins (pièces géométriques pour Formes + illustration pour tout le reste), par thème ; `dessin.js` les affiche.

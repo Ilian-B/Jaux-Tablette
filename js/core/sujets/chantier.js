@@ -1,0 +1,120 @@
+import {
+  BLANC, BRUN, BRUN_CLAIR, BRUN_FONCE, GRIS, GRIS_FONCE, JAUNE, NOIR, ORANGE, ROUGE, TERRE, TURQUOISE,
+  chenille, conducteur, detail, ombre, ovale, passage, reflet, roue, roueDetaillee, trait, tube, vitre, zone,
+  zoneOvale,
+} from './outils.js';
+
+export const chantier = [
+  {
+    nom: 'le camion-benne',
+    sol: TERRE,
+    pieces: [
+      { forme: 'rectangle', couleur: JAUNE, x: 420, y: 215, l: 420, h: 150 },
+      { forme: 'carré', couleur: ORANGE, x: 705, y: 250, l: 140, h: 140 },
+      roue(330, 370), roue(690, 370),
+    ],
+    illustration: [
+      detail('M262 150q50-70 120-48q50-50 110-6q60-14 90 54z', BRUN), ovale(360, 122, 10, 7, BRUN_CLAIR), ovale(450, 104, 9, 6, BRUN_CLAIR), ovale(520, 128, 11, 7, BRUN_CLAIR),
+      zone('M230 312h540v36h-540z', GRIS_FONCE), zone('M206 144h412l-32 164h-296q-24 0-34-18z', JAUNE), ombre('M246 260h350l-10 48h-296q-24 0-34-18z'),
+      zone('M202 138h420v22h-420z', ORANGE), trait('M316 162l12 144M406 162l2 144M500 162l-6 144', '#d99f00', 8),
+      zone('M622 348v-190h92q20 0 28 18l30 66q12 16 12 40v66z', ORANGE), vitre('M644 180h64q10 0 14 10l26 58h-104z'), conducteur(676, 212, JAUNE), trait('M644 180h64q10 0 14 10l26 58h-104z'), trait('M636 262v80M650 274h22'),
+      ovale(768, 300, 10, 13, '#fff3b0'), detail('M736 332h52q8 0 8 9t-8 9h-52z', GRIS), detail('M604 176h14v-70h-14z', GRIS_FONCE),
+      passage(700), roueDetaillee(300, 372, 56), roueDetaillee(424, 372, 56), roueDetaillee(700, 372, 56),
+    ],
+  },
+  {
+    nom: 'le bulldozer',
+    sol: TERRE,
+    pieces: [
+      { forme: 'rectangle', couleur: NOIR, x: 430, y: 385, l: 360, h: 84 },
+      { forme: 'rectangle', couleur: JAUNE, x: 480, y: 290, l: 300, h: 110 },
+      { forme: 'carré', couleur: ORANGE, x: 390, y: 170, l: 130, h: 130 },
+      { forme: 'rectangle', couleur: GRIS, x: 735, y: 335, l: 64, h: 190 },
+    ],
+    illustration: [
+      detail('M560 226v-90h22v90z', GRIS_FONCE), ovale(590, 108, 17, 14, '#fff'), ovale(612, 78, 22, 18, '#fff'),
+      zone('M296 366v-222h160v222z', JAUNE), vitre('M316 164h120v104h-120z'), conducteur(376, 222, ROUGE), trait('M316 164h120v104h-120z'), zone('M280 126h192q10 0 10 10v14h-212v-14q0-10 10-10z', ORANGE),
+      zone('M456 366v-134h166q24 0 26 24v110z', JAUNE), ombre('M296 330h352v36h-352z'), trait('M478 256h80M478 276h80M478 296h80', '#d99f00', 6), ovale(626, 262, 12, 14, '#fff3b0'),
+      detail('M236 300h60v24h-36v60q-20-6-24-30z', GRIS_FONCE), chenille(296, 300),
+      tube('M590 350l110-20M580 392h120', ORANGE, 14),
+      zone('M694 226q60 90 74 202h-64q-46-96-38-202z', GRIS), reflet('M686 244q8 90 34 170h-10q-30-80-34-170z'), detail('M752 428q0-40 24-34q22 2 20 34z', BRUN),
+    ],
+  },
+  {
+    nom: 'le rouleau compresseur',
+    sol: TERRE,
+    pieces: [
+      { forme: 'carré', couleur: ORANGE, x: 400, y: 140, l: 150, h: 150 },
+      { forme: 'rectangle', couleur: JAUNE, x: 480, y: 265, l: 320, h: 100 },
+      { forme: 'rond', couleur: NOIR, x: 340, y: 335, l: 190, h: 190 },
+      { forme: 'rond', couleur: GRIS, x: 665, y: 330, l: 200, h: 200 },
+    ],
+    illustration: [
+      tube('M322 116v130M492 116v130', GRIS_FONCE, 9), conducteur(396, 178, ORANGE), detail('M340 246v-50h16v36h84v14z', NOIR), tube('M470 238l-22-40M434 192l26 10', GRIS_FONCE, 6),
+      zone('M290 82h236q14 0 14 14v20h-264v-20q0-14 14-14z', ORANGE),
+      zone('M262 330v-70q0-24 24-24h260q30 0 40 28l24 66z', JAUNE), ombre('M262 300h336l12 30h-348z'), trait('M500 256h50M504 274h54M508 292h58', '#d99f00', 6), ovale(576, 254, 11, 13, '#fff3b0'),
+      tube('M560 300l104 30', ORANGE, 18),
+      ...Array.from({ length: 12 }, (_, i) => `<rect x="-13" y="-94" width="26" height="22" rx="4" fill="#454d5c" transform="translate(344 336) rotate(${i * 30})"/>`), roueDetaillee(344, 336, 82),
+      zoneOvale(666, 330, 98, 98, GRIS), zoneOvale(666, 330, 66, 66, '#dfe5ec'), ombre('M574 364q92 60 184 0q-26 64-92 64t-92-64z'), ovale(666, 330, 17, 17, GRIS_FONCE), trait('M596 270a92 92 0 0 1 60-32', '#fff', 6),
+    ],
+  },
+  {
+    nom: 'la pelleteuse',
+    sol: TERRE,
+    pieces: [
+      { forme: 'rectangle', couleur: NOIR, x: 400, y: 392, l: 340, h: 74 },
+      { forme: 'carré', couleur: JAUNE, x: 390, y: 265, l: 190, h: 190 },
+      { forme: 'rectangle', couleur: ORANGE, x: 590, y: 125, l: 270, h: 50 },
+      { forme: 'rectangle', couleur: ROUGE, x: 700, y: 225, l: 50, h: 170 },
+      { forme: 'demi-rond', couleur: GRIS, x: 700, y: 350, l: 140, h: 76 },
+    ],
+    illustration: [
+      zone('M452 290l112-196q20-26 50-10l138 88l-22 38l-132-66l-100 166z', ORANGE), tube('M520 262l66-104', GRIS, 9),
+      zone('M706 146l50 16l-18 152l-46-6z', ORANGE), ovale(728, 172, 10, 10, GRIS_FONCE), ovale(592, 108, 11, 11, GRIS_FONCE),
+      zone('M664 296h100q16 76-46 92q-62-4-82-52l30-10z', GRIS), detail('M636 336l-20 14l28 6zM648 356l-16 20l28-4zM670 376l-8 22l26-12z', GRIS_FONCE), ombre('M674 340q50 20 90 0q-6 42-46 48q-40-2-60-26z'),
+      zone('M222 366v-94q0-18 18-18h122v-114h122q18 0 22 16l28 100v110z', JAUNE), ombre('M222 326h312v40h-312z'), vitre('M382 162h92l24 98h-116z'), conducteur(424, 214, BLANC), trait('M382 162h92l24 98h-116z'),
+      trait('M244 280h90M244 298h90M244 316h90', '#d99f00', 6), detail('M262 254v-34h20v34z', GRIS_FONCE), chenille(270, 260),
+    ],
+  },
+  {
+    nom: 'la grue',
+    sol: TERRE,
+    pieces: [
+      { forme: 'triangle', couleur: ROUGE, x: 400, y: 40, l: 80, h: 70 },
+      { forme: 'rectangle', couleur: JAUNE, x: 400, y: 265, l: 60, h: 320 },
+      { forme: 'rectangle', couleur: ORANGE, x: 500, y: 95, l: 560, h: 44 },
+      { forme: 'carré', couleur: GRIS, x: 280, y: 155, l: 86, h: 86 },
+      { forme: 'carré', couleur: BRUN_CLAIR, x: 690, y: 300, l: 110, h: 110 },
+    ],
+    illustration: [
+      trait('M402 20L216 92M402 20L770 92', GRIS_FONCE, 6),
+      zone('M372 130h60v282h-60z', JAUNE), trait('M374 136l56 46l-56 46l56 46l-56 46l56 46l-56 42M430 136l-56 46l56 46l-56 46l56 46l-56 46l56 42', '#d99f00', 6), trait('M372 130h60v282h-60z'),
+      zone('M384 86l18-72l18 72z', ROUGE), zone('M206 86h574v34h-574z', JAUNE),
+      trait('M214 118l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30l24-30l24 30', '#d99f00', 5), trait('M206 86h574v34h-574z'),
+      zone('M222 120h84v78h-84z', GRIS), trait('M222 146h84M222 172h84', GRIS_FONCE, 4),
+      zone('M432 122h72v74q0 8-8 8h-64z', ORANGE), vitre('M448 134h44v44h-44z'), ovale(470, 160, 13, 14, '#f6c9a0'), detail('M454 156q0-18 16-18t16 18z', ROUGE), ovale(475, 162, 2.5, 3.5, NOIR),
+      detail('M666 116h52v16h-52z', GRIS_FONCE), trait('M692 132v88M692 220l-46 32M692 220l46 32', '#3a3346', 5), detail('M682 206h20v18h-20z', ROUGE),
+      zone('M636 252h112v104h-112z', BRUN_CLAIR), trait('M636 278h112M636 330h112M656 330l72-52', BRUN_FONCE), trait('M636 252h112v104h-112z'),
+      zone('M330 400h144q10 0 10 12v16h-164v-16q0-12 10-12z', GRIS_FONCE), detail('M548 428l18-62h12l18 62zM540 420h64v8h-64z', ORANGE), detail('M560 388h24l4 16h-32z', BLANC),
+    ],
+  },
+  {
+    nom: 'le camion toupie',
+    sol: TERRE,
+    pieces: [
+      { forme: 'ovale', couleur: ORANGE, x: 405, y: 185, l: 350, h: 210 },
+      { forme: 'rectangle', couleur: GRIS_FONCE, x: 480, y: 315, l: 500, h: 44 },
+      { forme: 'carré', couleur: TURQUOISE, x: 700, y: 240, l: 140, h: 140 },
+      roue(300, 370), roue(430, 370), roue(690, 370),
+    ],
+    illustration: [
+      detail('M206 134l46 12l-26 132l-24-6z', GRIS), zone('M230 312h540v36h-540z', GRIS_FONCE), detail('M290 312l20-60h30l10 60zM540 312l-6-70h34l12 70z', GRIS),
+      zone('M224 128l50-36q120-50 250 4q84 50 74 128q-80 72-206 62q-100-18-168-158z', BLANC),
+      zone('M330 68q30-6 60-5q80 100 26 224q-30 0-52-8q60-110-34-211z', ORANGE), zone('M470 76q30 8 54 20q50 70 14 176q-26 10-54 14q50-110-14-210z', ORANGE),
+      ombre('M262 188q160 70 336 22q0 6-2 14q-78 72-204 62q-78-14-130-98z'), detail('M216 116l22-16l24 40l-22 18z', GRIS_FONCE),
+      zone('M622 348v-190h92q20 0 28 18l30 66q12 16 12 40v66z', TURQUOISE), vitre('M644 180h64q10 0 14 10l26 58h-104z'), conducteur(676, 212, ROUGE), trait('M644 180h64q10 0 14 10l26 58h-104z'), trait('M636 262v80M650 274h22'),
+      ovale(768, 300, 10, 13, '#fff3b0'), detail('M736 332h52q8 0 8 9t-8 9h-52z', GRIS),
+      passage(700), roueDetaillee(300, 372, 56), roueDetaillee(424, 372, 56), roueDetaillee(700, 372, 56),
+    ],
+  },
+];

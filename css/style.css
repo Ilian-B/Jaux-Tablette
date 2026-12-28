@@ -21,7 +21,7 @@ body {
 #ecran { position: absolute; inset: 0; }
 
 .accueil {
-  /* 224px réservés sur le grand côté pour ne pas passer sous le bouton maison. */
+  /* 224px réservés sur le grand côté pour ne pas passer sous les boutons de navigation. */
   --ecart: 32px;
   --c: var(--colonnes);
   --r: var(--rangees);
@@ -61,18 +61,30 @@ body {
 
 .jeu, .jeu > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.retour {
+.navigation {
   position: absolute;
   top: calc(16px + env(safe-area-inset-top));
   left: calc(16px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none; /* seuls les boutons captent le doigt */
+}
+@media (orientation: portrait) {
+  .navigation { flex-direction: row; }
+}
+.bouton {
   width: 80px;
   height: 80px;
-  padding: 16px;
+  padding: 18px;
   border: 0;
   border-radius: 50%;
   background: #fff;
+  pointer-events: auto;
 }
-.retour svg { width: 100%; height: 100%; display: block; }
+.bouton[hidden] { display: none; }
+.bouton:active { transform: scale(.93); }
+.bouton svg { width: 100%; height: 100%; display: block; }
 
 .piece { cursor: grab; }
 .piece.revient { transition: transform .3s ease-out; }
@@ -80,7 +92,7 @@ body {
 .sujet.decolle { transition: transform 2.2s ease-in; transform: translateY(-1200px); }
 
 /* --grand cartes sur le grand côté de l'écran, --petit sur l'autre ;
-   224px réservés sur le grand côté pour ne pas passer sous le bouton maison. */
+   224px réservés sur le grand côté pour ne pas passer sous les boutons de navigation. */
 .memory {
   --ecart: 20px;
   --carte: min(

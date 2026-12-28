@@ -1,6 +1,6 @@
+import { couperCri, crier } from './audio.js';
 import { vignetteTheme } from './dessin.js';
 import { themes } from './sujets/index.js';
-import { dire } from './voix.js';
 
 /** Grille de grandes images à toucher. options : [{ nom, image() -> élément }] */
 export function grille(options, toucher) {
@@ -28,21 +28,20 @@ export function parTheme(versOption) {
   return themes.map((theme) => ({
     nom: theme.nom,
     image: () => vignetteTheme(theme),
-    suite: { consigne: `${theme.nom} ! Choisis une image !`, options: theme.sujets.map(versOption) },
+    suite: { options: theme.sujets.map(versOption) },
   }));
 }
 
 /**
  * Fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix.
- * menu : { consigne, options: [{ nom, image() -> élément, suite?, ... }], reglage? }
- * `suite` est le menu suivant, affiché quand l'option est touchée.
+ * menu : { options: [{ nom, image() -> élément, sujet?, suite?, ... }], reglage? }
+ * `suite` est le menu suivant, affiché quand l'option est touchée ; `sujet` pousse son cri.
  * jouer(zone, option, { apres, finir }) : `apres(ms, action)` est une minuterie
  * annulée si l'enfant quitte ; `finir()` ramène au dernier menu, ou au précédent si
  * celui-ci est un `reglage` (nombre de morceaux, par exemple).
  */
-export function jeuAvecChoix({ consigne, options, jouer }) {
-  return function demarrer(zone) {
-    let remonter = null; // action du bouton maison ; null = aller à l'accueil
+export function jeuAvecChoix({ options, jouer }) {
+  return function demarrer(zone, { fleche }) {
     const minuteries = new Set();
     const apres = (ms, action) => {
       const id = setTimeout(() => { minuteries.delete(id); action(); }, ms);
@@ -51,33 +50,26 @@ export function jeuAvecChoix({ consigne, options, jouer }) {
     const arreter = () => {
       minuteries.forEach(clearTimeout);
       minuteries.clear();
+      couperCri();
     };
 
     function montrer(menu, parent) {
       arreter();
-      remonter = parent;
+      fleche(parent);
       const revenirIci = () => montrer(menu, parent);
       zone.replaceChildren(grille(menu.options, (option) => {
         if (option.suite) {
           montrer(option.suite, revenirIci);
-          return;
+        } else {
+          fleche(revenirIci);
+          zone.replaceChildren();
+          jouer(zone, option, { apres, finir: menu.reglage ? parent : revenirIci });
         }
-        remonter = revenirIci;
-        zone.replaceChildren();
-        dire(option.nom);
-        jouer(zone, option, { apres, finir: menu.reglage ? parent : revenirIci });
+        if (option.sujet && !menu.reglage) crier(option.sujet);
       }));
-      dire(menu.consigne);
     }
 
-    montrer({ consigne, options }, null);
-    return {
-      quitter: arreter,
-      retour() {
-        if (!remonter) return false;
-        remonter();
-        return true;
-      },
-    };
+    montrer({ options }, null);
+    return arreter;
   };
 }

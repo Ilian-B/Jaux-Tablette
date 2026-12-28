@@ -1,7 +1,6 @@
 import { sons } from '../../core/audio.js';
 import { jeuAvecChoix, parTheme } from '../../core/choix.js';
 import { creer, dessinerSujet, vignette } from '../../core/dessin.js';
-import { dire } from '../../core/voix.js';
 import { FEUILLE, versFeuille } from './logique.js';
 
 const COULEURS = [
@@ -29,7 +28,7 @@ function installerAtelier(zone, feuille, annuler) {
       choix.couleur = couleur;
       palette.querySelector('.choisi').classList.remove('choisi');
       pot.classList.add('choisi');
-      dire(nom);
+      sons.prendre();
     });
     palette.append(pot);
   }
@@ -37,7 +36,7 @@ function installerAtelier(zone, feuille, annuler) {
   const defaire = document.createElement('button');
   defaire.className = 'defaire';
   defaire.setAttribute('aria-label', 'Annuler');
-  defaire.innerHTML = '<svg viewBox="0 0 48 48"><path d="M18 8 6 20l12 12M7 20h20a11 11 0 0 1 0 22h-9" fill="none" stroke="#2f7de1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  defaire.innerHTML = '<svg viewBox="0 0 48 48"><path d="M18 8 6 20l12 12M7 20h20a11 11 0 0 1 0 22h-9" fill="none" stroke="#54708a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   defaire.addEventListener('click', annuler);
   palette.append(defaire);
 
@@ -131,7 +130,6 @@ function coloriage(zone, sujet) {
     cible.setAttribute('fill', choix.couleur);
     if (aColorier.delete(cible) && aColorier.size === 0) {
       sons.feter();
-      dire(`Bravo ! Il est beau, ton dessin !`);
     } else {
       sons.prendre();
     }
@@ -157,7 +155,6 @@ export const dessin = {
   nom: 'Le dessin',
   icone,
   demarrer: jeuAvecChoix({
-    consigne: 'Dessine, ou choisis un coloriage !',
     options: [
       { nom: 'À toi de dessiner !', image: apercuLibre },
       ...parTheme((sujet) => ({ nom: sujet.nom, image: () => vignette(sujet), sujet })),

@@ -1,5 +1,8 @@
 // Sons synthétisés : aucun fichier à charger, aucun droit d'auteur à gérer.
+import { CRIS, jouerCri } from './cris.js';
+
 let contexte = null;
+let criEnCours = null;
 
 export function reveillerAudio() {
   contexte ??= new AudioContext();
@@ -26,3 +29,21 @@ export const sons = {
   reussir: () => { note(660, 0, 0.15); note(880, 0.1, 0.25); },
   feter: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.14, 0.35)),
 };
+
+/** Coupe le cri en cours, en douceur. */
+export function couperCri() {
+  criEnCours?.gain.setTargetAtTime(0, contexte.currentTime, 0.03);
+  criEnCours = null;
+}
+
+/** Cri du sujet, s'il en a un ; renvoie false sinon. */
+export function crier(sujet) {
+  couperCri();
+  if (!CRIS[sujet.cri]) return false;
+  if (contexte?.state === 'running') {
+    criEnCours = contexte.createGain();
+    criEnCours.connect(contexte.destination);
+    jouerCri(contexte, criEnCours, sujet.cri, contexte.currentTime + 0.02);
+  }
+  return true;
+}

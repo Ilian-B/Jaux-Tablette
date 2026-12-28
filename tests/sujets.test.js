@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { themes } from '../js/core/sujets/index.js';
+import { CRIS } from '../js/core/cris.js';
 import { rangerBac } from '../js/jeux/formes/logique.js';
 
 const sujets = themes.flatMap((t) => t.sujets);
@@ -36,4 +37,10 @@ test('deux pièces de même forme et couleur sont identiques ou de tailles bien 
       }
     }
   }
+});
+
+test('chaque animal a un cri qui existe', () => {
+  const animaux = themes.filter((t) => /animaux|dinosaures|mer/.test(t.nom));
+  assert.equal(animaux.length, 4);
+  for (const { cri, nom } of animaux.flatMap((t) => t.sujets)) assert.ok(CRIS[cri], nom);
 });

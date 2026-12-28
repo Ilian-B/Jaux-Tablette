@@ -1,10 +1,9 @@
 import { jeux } from './jeux/index.js';
 import { reveillerAudio } from './core/audio.js';
 import { grille } from './core/choix.js';
-import { seTaire } from './core/voix.js';
 
 const ecran = document.getElementById('ecran');
-let jeuEnCours = null;
+let quitterJeu = null;
 
 function iconeDe(jeu) {
   const modele = document.createElement('template');
@@ -13,9 +12,8 @@ function iconeDe(jeu) {
 }
 
 function afficherAccueil() {
-  jeuEnCours?.quitter();
-  jeuEnCours = null;
-  seTaire();
+  quitterJeu?.();
+  quitterJeu = null;
 
   ecran.replaceChildren(grille(
     jeux.map((jeu) => ({ nom: jeu.nom, image: () => iconeDe(jeu), jeu })),
@@ -23,20 +21,40 @@ function afficherAccueil() {
   ));
 }
 
+const ICONES = {
+  maison: '<path d="M24 6 4 24h6v18h11V30h6v12h11V24h6z"/>',
+  fleche: '<path d="M22 6 4 24l18 18V31h22V17H22z"/>',
+};
+
+function bouton(nom, etiquette) {
+  const b = document.createElement('button');
+  b.className = `bouton ${nom}`;
+  b.setAttribute('aria-label', etiquette);
+  b.innerHTML = `<svg viewBox="0 0 48 48" fill="#2f7de1" stroke="#2f7de1" stroke-width="3" stroke-linejoin="round">${ICONES[nom]}</svg>`;
+  return b;
+}
+
+// La maison ramène toujours à l'accueil ; la flèche, à l'écran précédent.
 function lancer(jeu) {
   const zone = document.createElement('div');
   zone.className = 'jeu';
+  const navigation = document.createElement('nav');
+  navigation.className = 'navigation';
+  const maison = bouton('maison', 'Accueil');
+  const retour = bouton('fleche', 'Retour');
+  navigation.append(maison, retour);
 
-  const retour = document.createElement('button');
-  retour.className = 'retour';
-  retour.setAttribute('aria-label', 'Accueil');
-  retour.innerHTML = '<svg viewBox="0 0 48 48"><path d="M24 6 4 24h6v18h11V30h6v12h11V24h6z" fill="#2f7de1"/></svg>';
-  retour.addEventListener('click', () => {
-    if (!jeuEnCours?.retour?.()) afficherAccueil();
+  let remonter = null;
+  maison.addEventListener('click', afficherAccueil);
+  retour.addEventListener('click', () => remonter?.());
+
+  ecran.replaceChildren(zone, navigation);
+  quitterJeu = jeu.demarrer(zone, {
+    fleche(action) {
+      remonter = action;
+      retour.hidden = !action;
+    },
   });
-
-  ecran.replaceChildren(zone, retour);
-  jeuEnCours = jeu.demarrer(zone);
 }
 
 // iOS n'autorise le son qu'après un premier geste.

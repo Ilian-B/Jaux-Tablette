@@ -1,18 +1,12 @@
-import { sons } from '../../core/audio.js';
+import { crier, sons } from '../../core/audio.js';
 import { jeuAvecChoix, parTheme } from '../../core/choix.js';
 import { creer, dessiner, dessinerSujet, paysage, peindre, vignette } from '../../core/dessin.js';
 import { ajouterPiece } from '../../core/glisser.js';
 import { melanger } from '../../core/melanger.js';
-import { dire } from '../../core/voix.js';
 import { rangerBac, trouverEmplacement } from './logique.js';
 
 const LARGEUR = 1000;
 const HAUTEUR = 700;
-
-const NOMS = {
-  rond: 'le rond', 'carré': 'le carré', rectangle: 'le rectangle',
-  triangle: 'le triangle', ovale: "l'ovale", 'demi-rond': 'le demi-rond',
-};
 
 function jouer(zone, { sujet }, { apres, finir }) {
   const svg = creer('svg', { viewBox: `0 0 ${LARGEUR} ${HAUTEUR}` });
@@ -47,7 +41,6 @@ function jouer(zone, { sujet }, { apres, finir }) {
       trous[i].replaceChildren(peindre(p));
       sons.reussir();
       if (occupes.size === sujet.pieces.length) terminer();
-      else dire(NOMS[p.forme]);
       return true;
     },
   }));
@@ -58,7 +51,7 @@ function jouer(zone, { sujet }, { apres, finir }) {
     image.classList.add('apparait');
     dessin.replaceChildren(image);
     sons.feter();
-    dire(`Bravo ! C'est ${sujet.nom} !`);
+    apres(700, () => crier(sujet));
     apres(2500, () => dessin.classList.add(sujet.depart === 'haut' ? 'decolle' : 'part'));
     apres(4900, finir);
   }
@@ -73,7 +66,6 @@ export const formes = {
   nom: 'Les formes',
   icone,
   demarrer: jeuAvecChoix({
-    consigne: 'Que veux-tu construire ?',
     options: parTheme((sujet) => ({ nom: sujet.nom, image: () => vignette(sujet), sujet })),
     jouer,
   }),

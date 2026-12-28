@@ -1,8 +1,7 @@
-import { sons } from '../../core/audio.js';
+import { crier, sons } from '../../core/audio.js';
 import { jeuAvecChoix } from '../../core/choix.js';
 import { creer, vignette, vignetteTheme } from '../../core/dessin.js';
 import { themes } from '../../core/sujets/index.js';
-import { dire } from '../../core/voix.js';
 import { cacher, creerPartie, retourner } from './logique.js';
 
 // Assez long pour que l'enfant regarde et mémorise les deux images.
@@ -60,13 +59,13 @@ function jouer(zone, { theme, paires, colonnes, rangees }, { apres, finir }) {
     cartes[i].classList.add('visible');
     if (resultat === 'fini') {
       sons.feter();
-      dire('Bravo ! Tu as tout trouvé !');
+      apres(700, () => crier(partie.cartes[i]));
       apres(4500, finir);
       return;
     }
+    const aCrie = crier(partie.cartes[i]);
     if (resultat === 'paire') sons.reussir();
-    else sons.prendre();
-    dire(partie.cartes[i].nom);
+    else if (!aCrie) sons.prendre();
     if (resultat === 'differentes') {
       apres(DUREE_REGARD, () => cacher(partie).forEach((c) => cartes[c].classList.remove('visible')));
     }
@@ -84,12 +83,10 @@ export const memory = {
   nom: 'Le memory',
   icone,
   demarrer: jeuAvecChoix({
-    consigne: 'Trouve les images pareilles !',
     options: themes.map((theme) => ({
       nom: theme.nom,
       image: () => vignetteTheme(theme),
       suite: {
-        consigne: 'Combien de cartes ?',
         options: niveaux.map((niveau) => ({ ...niveau, theme, image: () => apercu(niveau) })),
       },
     })),

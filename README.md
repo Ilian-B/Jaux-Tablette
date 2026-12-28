@@ -3,14 +3,15 @@
 Des jeux gratuits et adaptés aux enfants de 3-4 ans, pour iPad. Le constat de
 départ : les jeux existants sont payants ou trop limités.
 
-Usage familial d'abord. Images : véhicules, animaux de la ferme, dinosaures et voitures.
+Usage familial d'abord. Images : véhicules, voitures, chantier, animaux de la ferme, animaux sauvages, mer et dinosaures.
 
 ## Principes de jeu
 
-- **Rien à lire** : consignes et encouragements passent par la voix et l'image.
+- **Rien à lire, pas de voix** : tout passe par l'image et de petits sons ; les animaux poussent leur cri.
 - **Pas d'échec** : ni score, ni chrono, ni son d'erreur. Une pièce mal posée revient à sa place.
 - **Gestes simples** : toucher ou glisser, avec de grandes cibles et une visée tolérante.
 - **L'enfant choisit** : les niveaux sont des images à toucher, rangées du plus simple au plus riche.
+- **Deux boutons de navigation** : la maison ramène à l'accueil, la flèche à l'écran précédent.
 - **Aucune publicité, aucun achat, aucun lien sortant, aucune donnée collectée.**
 
 ## Jeux

@@ -1,10 +1,11 @@
 // Couleurs et outils de dessin communs aux illustrations.
 export const ROUGE = '#e23b2e', BLEU = '#2f7de1', JAUNE = '#ffc82e', ORANGE = '#ff8a2b';
-export const NOIR = '#2d3440', BLANC = '#ffffff', VERT = '#3fa653', VERT_CLAIR = '#7ccf6b';
+export const NOIR = '#2d3440', BLANC = '#ffffff', VERT = '#3fa653', VERT_CLAIR = '#7ccf6b', VERT_FONCE = '#2f8442';
 export const ROSE = '#f7aac2', ROSE_VIF = '#ec7fa2', BRUN = '#9a6238', BRUN_CLAIR = '#bd8452', BRUN_FONCE = '#6b4226';
 export const VIOLET = '#8e62c9', VIOLET_CLAIR = '#b594e0', TURQUOISE = '#2fb5a5';
 export const GRIS = '#b8c2cd', GRIS_FONCE = '#6f7a88', VITRE = '#bfe3f5', CREME = '#fdebc0';
 export const ROUTE = '#7d8794', EAU = '#3f9fd8', HERBE = '#79bf5a';
+export const TERRE = '#d3a468', SAVANE = '#dcc065', FOND_MARIN = '#f0d9a0';
 
 /** Pièce du jeu de formes : une roue. */
 export const roue = (x, y) => ({ forme: 'rond', couleur: NOIR, x, y, l: 120, h: 120 });
@@ -50,3 +51,22 @@ export function roueDetaillee(x, y, r = 58) {
 }
 /** Creux sombre de la carrosserie autour d'une roue. */
 export const passage = (x, y = 362, r = 68) => detail(`M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0z`, '#39404d');
+
+/** Symétrique par rapport à l'axe x = 500. */
+export const miroir = (svg) => `<g transform="translate(1000 0) scale(-1 1)">${svg}</g>`;
+
+/** Contour en festons autour d'un cercle : crinière, laine… */
+export function festons(x, y, r, n) {
+  const point = (i) => `${(x + r * Math.cos((i * 2 * Math.PI) / n)).toFixed(1)} ${(y + r * Math.sin((i * 2 * Math.PI) / n)).toFixed(1)}`;
+  const petit = (r * Math.PI * 1.15) / n;
+  return `M${point(0)}${Array.from({ length: n }, (_, i) => `A${petit} ${petit} 0 0 1 ${point(i + 1)}`).join('')}z`;
+}
+
+/** Conducteur casqué, vu de profil. */
+export const conducteur = (x, y, casque = '#ff8a2b') => detail(`M${x - 24} ${y + 46}q2-24 24-24t26 24z`, '#2f7de1')
+  + ovale(x, y, 20, 22, '#f6c9a0') + detail(`M${x - 24} ${y - 6}q0-24 24-24t24 24h8v6h-56z`, casque)
+  + ovale(x + 9, y + 6, 3, 3.5, '#2d3440') + trait(`M${x - 1} ${y + 15}q7 4 12-1`, '#3a3346', 3);
+
+/** Chenilles d'un engin de chantier. */
+export const chenille = (x, l) => zone(`M${x} 364h${l}a32 32 0 0 1 0 64h${-l}a32 32 0 0 1 0-64z`, '#454d5c')
+  + Array.from({ length: 4 }, (_, i) => ovale(x + (i * l) / 3, 396, 19, 19, '#dfe5ec') + ovale(x + (i * l) / 3, 396, 7, 7, '#6f7a88')).join('');

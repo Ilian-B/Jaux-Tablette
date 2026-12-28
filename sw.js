@@ -2,7 +2,7 @@
 // Une mise à jour s'installe en arrière-plan et prend effet quand le jeu est fermé puis
 // rouvert : on ne mélange jamais des fichiers de deux versions.
 // Bloc écrit par `npm run version-sw`.
-const VERSION = '409356d4c9e6';
+const VERSION = '3b5faa7f85e0';
 const FICHIERS = [
   './',
   'css/style.css',
@@ -12,16 +12,19 @@ const FICHIERS = [
   'index.html',
   'js/core/audio.js',
   'js/core/choix.js',
+  'js/core/cris.js',
   'js/core/dessin.js',
   'js/core/glisser.js',
   'js/core/melanger.js',
+  'js/core/sujets/chantier.js',
   'js/core/sujets/dinosaures.js',
   'js/core/sujets/ferme.js',
   'js/core/sujets/index.js',
+  'js/core/sujets/mer.js',
   'js/core/sujets/outils.js',
+  'js/core/sujets/sauvages.js',
   'js/core/sujets/vehicules.js',
   'js/core/sujets/voitures.js',
-  'js/core/voix.js',
   'js/jeux/dessin/index.js',
   'js/jeux/dessin/logique.js',
   'js/jeux/formes/index.js',

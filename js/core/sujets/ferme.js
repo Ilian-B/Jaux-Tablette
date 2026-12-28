@@ -6,6 +6,7 @@ import {
 export const ferme = [
   {
     nom: 'le canard',
+    cri: 'canard',
     sol: EAU,
     pieces: [
       { forme: 'rectangle', couleur: ORANGE, x: 710, y: 215, l: 100, h: 40 },
@@ -25,6 +26,7 @@ export const ferme = [
   },
   {
     nom: 'le mouton',
+    cri: 'mouton',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: NOIR, x: 390, y: 375, l: 44, h: 110 }, { forme: 'rectangle', couleur: NOIR, x: 550, y: 375, l: 44, h: 110 },
@@ -44,6 +46,7 @@ export const ferme = [
   },
   {
     nom: 'la poule',
+    cri: 'poule',
     sol: HERBE,
     pieces: [
       { forme: 'triangle', couleur: BRUN_FONCE, x: 335, y: 205, l: 130, h: 160 },
@@ -64,6 +67,7 @@ export const ferme = [
   },
   {
     nom: 'la vache',
+    cri: 'vache',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: BRUN_FONCE, x: 320, y: 370, l: 54, h: 120 }, { forme: 'rectangle', couleur: BRUN_FONCE, x: 580, y: 370, l: 54, h: 120 },
@@ -86,6 +90,7 @@ export const ferme = [
   },
   {
     nom: 'le cochon',
+    cri: 'cochon',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: ROSE_VIF, x: 385, y: 380, l: 54, h: 100 }, { forme: 'rectangle', couleur: ROSE_VIF, x: 555, y: 380, l: 54, h: 100 },
@@ -107,6 +112,7 @@ export const ferme = [
   },
   {
     nom: 'le cheval',
+    cri: 'cheval',
     sol: HERBE,
     pieces: [
       { forme: 'rectangle', couleur: BRUN, x: 345, y: 350, l: 54, h: 155 }, { forme: 'rectangle', couleur: BRUN, x: 575, y: 350, l: 54, h: 155 },
