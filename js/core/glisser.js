@@ -43,7 +43,7 @@ export function ajouterPiece(svg, { contenu, l, h, place, lacher }) {
   const tl = Math.max(l, TAILLE_TACTILE_MIN / place.echelle);
   const th = Math.max(h, TAILLE_TACTILE_MIN / place.echelle);
   element.append(
-    creer('rect', { x: -tl / 2, y: -th / 2, width: tl, height: th, fill: 'transparent' }),
+    creer('rect', { x: -tl / 2, y: -th / 2, width: tl, height: th, fill: 'transparent', stroke: 'none' }),
     contenu,
   );
   svg.append(element);

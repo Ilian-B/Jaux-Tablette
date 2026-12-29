@@ -178,3 +178,22 @@ body {
 @keyframes battre { from { transform: scale(.85); } to { transform: scale(1.12); } }
 .arrive > * { transform-box: fill-box; transform-origin: center bottom; animation: sauter .45s ease-out 2; }
 @keyframes sauter { 50% { transform: scale(1.1); } }
+
+/* Pizza */
+.bol .choix { fill-opacity: 0; }
+.bol.choisi .choix { fill-opacity: 1; }
+.flamme { transform-box: fill-box; transform-origin: center bottom; animation: flamber .35s ease-in-out infinite alternate; }
+@keyframes flamber { from { transform: scale(1, .85); } to { transform: scale(.92, 1.12); } }
+.part { transition: transform .45s ease-in; }
+.miam > * > * { transform-box: fill-box; transform-origin: center bottom; animation: sauter .3s ease-out; }
+.vapeur { animation: fumer 1.6s ease-out 3 forwards; }
+@keyframes fumer { from { opacity: 1; transform: translateY(30px); } to { opacity: 0; transform: translateY(-60px); } }
+.coche { animation: apparait .3s ease-out; transform-box: fill-box; transform-origin: center; }
+.bol .choix { fill: #fff; }
+
+/* Tri */
+.saute { transform-box: fill-box; transform-origin: center bottom; animation: sauter .35s ease-out 2; }
+
+/* Gâteau */
+.confetti { animation: tomber 2.6s ease-in both; }
+@keyframes tomber { from { transform: translateY(0) rotate(0); } to { transform: translateY(1100px) rotate(500deg); } }

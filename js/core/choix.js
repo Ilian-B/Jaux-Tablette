@@ -5,13 +5,15 @@ import { themes } from './sujets/index.js';
 /** Grille de grandes images à toucher. options : [{ nom, image() -> élément }] */
 export function grille(options, toucher) {
   const n = options.length;
-  const colonnes = n <= 4 ? n : Math.ceil(n / 2);
+  // Au-delà de 8 images, une rangée de plus garde des tuiles assez grandes.
+  const colonnes = n <= 4 ? n : Math.ceil(n / (n > 8 ? 3 : 2));
+  const colonnesPortrait = Math.min(n, n > 8 ? 3 : 2);
   const ecran = document.createElement('div');
   ecran.className = 'accueil';
   ecran.style.setProperty('--colonnes', colonnes);
   ecran.style.setProperty('--rangees', Math.ceil(n / colonnes));
-  ecran.style.setProperty('--colonnes-portrait', Math.min(n, 2));
-  ecran.style.setProperty('--rangees-portrait', Math.ceil(n / 2));
+  ecran.style.setProperty('--colonnes-portrait', colonnesPortrait);
+  ecran.style.setProperty('--rangees-portrait', Math.ceil(n / colonnesPortrait));
   for (const option of options) {
     const tuile = document.createElement('button');
     tuile.className = 'tuile';

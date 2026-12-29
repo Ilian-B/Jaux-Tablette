@@ -45,9 +45,30 @@ function note(frequence, debut, duree, type = 'sine', volume = 0.2) {
   oscillateur.stop(t + duree);
 }
 
+/** Bruit filtré qui s'éteint : bref, une bouchée croustillante ; long, un souffle. */
+function bruit(debut, duree, frequence, volume) {
+  if (contexte?.state !== 'running') return;
+  const tampon = contexte.createBuffer(1, contexte.sampleRate * duree, contexte.sampleRate);
+  const donnees = tampon.getChannelData(0);
+  for (let i = 0; i < donnees.length; i++) donnees[i] = (Math.random() * 2 - 1) * (1 - i / donnees.length) ** 3;
+  const source = contexte.createBufferSource();
+  const filtre = contexte.createBiquadFilter();
+  const gain = contexte.createGain();
+  source.buffer = tampon;
+  filtre.type = 'bandpass';
+  filtre.frequency.value = frequence;
+  gain.gain.value = volume;
+  source.connect(filtre).connect(gain).connect(contexte.destination);
+  source.start(contexte.currentTime + debut);
+}
+
 export const sons = {
   prendre: () => note(440, 0, 0.12),
   reussir: () => { note(660, 0, 0.15); note(880, 0.1, 0.25); },
+  croquer: () => [0, 0.11, 0.2].forEach((debut) => bruit(debut, 0.07, 1700, 0.6)),
+  lecher: () => [330, 440, 590].forEach((f, i) => note(f, i * 0.07, 0.14)),
+  souffler: () => bruit(0, 0.45, 700, 0.5),
+  chanter: (frequence, duree) => note(frequence, 0, duree, 'triangle', 0.22),
   feter: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.14, 0.35)),
 };
 

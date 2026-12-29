@@ -2,7 +2,7 @@
 // Une mise à jour s'installe en arrière-plan et prend effet quand le jeu est fermé puis
 // rouvert : on ne mélange jamais des fichiers de deux versions.
 // Bloc écrit par `npm run version-sw`.
-const VERSION = 'c4ff1c707581';
+const VERSION = 'ec68cc664415';
 const FICHIERS = [
   './',
   'css/style.css',
@@ -13,6 +13,9 @@ const FICHIERS = [
   'js/core/audio.js',
   'js/core/choix.js',
   'js/core/cris.js',
+  'js/core/cuisine/aliments.js',
+  'js/core/cuisine/logique.js',
+  'js/core/cuisine/scene.js',
   'js/core/dessin.js',
   'js/core/glisser.js',
   'js/core/melanger.js',
@@ -34,13 +37,27 @@ const FICHIERS = [
   'js/jeux/dessin/logique.js',
   'js/jeux/formes/index.js',
   'js/jeux/formes/logique.js',
+  'js/jeux/gateau/decors.js',
+  'js/jeux/gateau/index.js',
+  'js/jeux/gateau/logique.js',
+  'js/jeux/glaces/douceurs.js',
+  'js/jeux/glaces/index.js',
+  'js/jeux/glaces/logique.js',
   'js/jeux/index.js',
   'js/jeux/memory/index.js',
   'js/jeux/memory/logique.js',
   'js/jeux/ombres/index.js',
   'js/jeux/ombres/logique.js',
+  'js/jeux/pizza/index.js',
+  'js/jeux/pizza/ingredients.js',
+  'js/jeux/pizza/logique.js',
   'js/jeux/puzzle/index.js',
   'js/jeux/puzzle/logique.js',
+  'js/jeux/tri/index.js',
+  'js/jeux/tri/logique.js',
+  'js/jeux/tri/objets.js',
+  'js/jeux/tri/paysages.js',
+  'js/jeux/tri/tris.js',
   'js/main.js',
   'manifest.webmanifest',
   'sons/baleine.m4a',
