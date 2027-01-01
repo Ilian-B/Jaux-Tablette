@@ -1,5 +1,4 @@
-// Règles pures des jeux de cuisine, sans DOM. Scène de 1000 x 700.
-import { melanger } from '../melanger.js';
+// Règles pures de la cuisine, sans DOM. Scène de 1000 x 700.
 
 export const PLAN = { x: 625, l: 375 }; // plan de travail, à droite de la préparation
 const COLONNES = 3;
@@ -14,24 +13,11 @@ export function etaler(points, a, b, rayon) {
   });
 }
 
-/** Centres de n cases du plan de travail, sur trois colonnes, entre haut et 700. */
-export function cases(n, haut = 0) {
+/** Centres de n cases du plan de travail, sur trois colonnes. */
+export function cases(n) {
   const rangees = Math.ceil(n / COLONNES);
   return Array.from({ length: n }, (_, i) => ({
     x: PLAN.x + ((i % COLONNES) + 0.5) * (PLAN.l / COLONNES),
-    y: haut + (Math.floor(i / COLONNES) + 0.5) * ((700 - haut) / rangees),
+    y: (Math.floor(i / COLONNES) + 0.5) * (700 / rangees),
   }));
-}
-
-/** Commande de n ingrédients différents : [{ ingredient, combien }], de 1 à 3 de chaque. */
-export function commander(ingredients, n, hasard = Math.random) {
-  return melanger(ingredients).slice(0, n)
-    .map((ingredient) => ({ ingredient, combien: 1 + Math.floor(hasard() * 3) }));
-}
-
-/** Les ingrédients voulus, complétés au hasard jusqu'à n, dans le désordre. */
-export function completer(voulus, tous, n) {
-  const uniques = [...new Set(voulus)];
-  const autres = melanger(tous.filter((i) => !uniques.includes(i)));
-  return melanger([...uniques, ...autres.slice(0, Math.max(0, n - uniques.length))]);
 }

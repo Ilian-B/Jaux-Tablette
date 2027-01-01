@@ -22,9 +22,8 @@ Usage familial d'abord. Images : véhicules, voitures, chantier, animaux de la f
 - [x] Tri : ranger par couleur, taille, forme, lieu de vie ou usage, dans 2, 3 ou 4 bacs
 - [x] Qui fait ce bruit ? : retrouver l'animal qui crie, parmi 2, 3 ou 4
 - [x] Chemin : suivre la route du doigt, sur 8 parcours
-- [x] Pizza : étaler, garnir, cuire puis servir une pizza, libre ou commandée par un animal
-- [x] Gâteau : glacer, décorer, souffler les bougies puis partager un gâteau d'anniversaire
-- [x] Glaces : empiler des boules, librement ou pour reproduire un modèle
+- [x] Repas complet : cuisiner une entrée, un plat et un dessert (couper, remuer, étaler, garnir, empiler, cuire), servir un
+  bonhomme, lui essuyer la bouche, puis faire la vaisselle. Il réunit les anciens jeux Pizza, Gâteau et Glaces
 - [x] Dessin libre et coloriage, avec dix couleurs
 - [x] Puzzle : reconstituer une image (4, 6 ou 9 morceaux)
 

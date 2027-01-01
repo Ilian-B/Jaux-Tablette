@@ -27,8 +27,11 @@ Ce choix évite aussi un `node_modules` dans iCloud Drive, où se trouve le proj
   Un sujet ajouté à un thème, ou un thème ajouté à `index.js`, apparaît dans tous les jeux. Le format et les limites
   de placement sont décrits dans `sujets/index.js` et vérifiés par `tests/sujets.test.js`.
 - `parTheme` (dans `choix.js`) fournit les menus « thème puis image » aux jeux.
-- `js/core/cuisine/` contient les briques communes à Pizza, Gâteau et Glaces : plan de travail, étalage au doigt,
-  bac d'ingrédients, commande d'un animal, repas.
+- `js/core/cuisine/` contient les briques de la cuisine : plan de travail, étalage au doigt, bac d'ingrédients, confettis
+  (le tri s'en sert aussi).
+- `js/jeux/repas/` : un plat est une donnée de `recettes.js`, une suite de gestes programmés dans `gestes.js`. Pour ajouter un
+  plat, ajouter une recette et ses dessins ; `table.js` s'occupe ensuite du repas et de la vaisselle.
+- Un jeu en plusieurs écrans passe de l'un à l'autre avec `ecran(afficher, precedent)` (voir `jeuAvecChoix`), qui règle la flèche.
 - Chaque jeu sépare ses règles pures, testées sans DOM (`logique.js`), de l'affichage (`index.js`).
 
 ## Pièges

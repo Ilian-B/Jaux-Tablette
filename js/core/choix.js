@@ -38,9 +38,11 @@ export function parTheme(versOption) {
  * Fabrique le `demarrer` d'un jeu qui s'ouvre sur un écran de choix.
  * menu : { options: [{ nom, image() -> élément, sujet?, suite?, ... }], reglage? }
  * `suite` est le menu suivant, affiché quand l'option est touchée ; `sujet` pousse son cri.
- * jouer(zone, option, { apres, finir }) : `apres(ms, action)` est une minuterie
+ * jouer(zone, option, { apres, finir, ecran }) : `apres(ms, action)` est une minuterie
  * annulée si l'enfant quitte ; `finir()` ramène au dernier menu, ou au précédent si
- * celui-ci est un `reglage` (nombre de morceaux, par exemple).
+ * celui-ci est un `reglage` (nombre de morceaux, par exemple) ;
+ * `ecran(afficher, precedent)` change d'écran dans un jeu qui en a plusieurs : la zone est vidée, les
+ * minuteries annulées, et la flèche appelle `precedent` (par défaut, elle ramène au menu).
  */
 export function jeuAvecChoix({ options, jouer }) {
   return function demarrer(zone, { fleche }) {
@@ -65,7 +67,13 @@ export function jeuAvecChoix({ options, jouer }) {
         } else {
           fleche(revenirIci);
           zone.replaceChildren();
-          jouer(zone, option, { apres, finir: menu.reglage ? parent : revenirIci });
+          const ecran = (afficher, precedent = revenirIci) => {
+            arreter();
+            fleche(precedent);
+            zone.replaceChildren();
+            afficher();
+          };
+          jouer(zone, option, { apres, finir: menu.reglage ? parent : revenirIci, ecran });
         }
         if (option.sujet && !menu.reglage) crier(option.sujet);
       }));

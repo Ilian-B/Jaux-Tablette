@@ -68,6 +68,10 @@ export const sons = {
   croquer: () => [0, 0.11, 0.2].forEach((debut) => bruit(debut, 0.07, 1700, 0.6)),
   lecher: () => [330, 440, 590].forEach((f, i) => note(f, i * 0.07, 0.14)),
   souffler: () => bruit(0, 0.45, 700, 0.5),
+  couper: () => { bruit(0, 0.05, 1100, 0.8); note(190, 0, 0.09, 'triangle', 0.25); },
+  gresiller: () => [0, 0.25, 0.5, 0.8].forEach((debut) => bruit(debut, 0.5, 5200, 0.14)),
+  couler: () => [0, 0.3, 0.6, 0.9, 1.2].forEach((debut) => bruit(debut, 0.7, 1500, 0.3)),
+  mousser: () => bruit(0, 0.14, 3200, 0.16),
   chanter: (frequence, duree) => note(frequence, 0, duree, 'triangle', 0.22),
   feter: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.14, 0.35)),
 };

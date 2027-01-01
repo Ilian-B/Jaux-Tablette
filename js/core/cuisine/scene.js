@@ -1,33 +1,18 @@
-// Briques d'affichage des jeux de cuisine (pizza, gâteau, glaces) :
-// une préparation à gauche, un plan de travail à droite, puis un animal qui mange.
-import { crier, sons } from '../audio.js';
-import { creer, dessinerSujet } from '../dessin.js';
+// Briques d'affichage de la cuisine : une préparation à gauche, un plan de travail à droite.
+import { sons } from '../audio.js';
+import { creer } from '../dessin.js';
 import { ajouterPiece } from '../glisser.js';
-import { themes } from '../sujets/index.js';
 import { cases, etaler, PLAN } from './logique.js';
 
 const COUVERT = 0.8; // au-delà, la préparation finit de se couvrir toute seule
-const HAUT_COMMANDE = 262; // le bac descend sous la commande
-const INVITE = { x: 815, y: 400, echelle: 0.6 };
 const CONTOUR = { stroke: '#3a3346', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
 
-const animaux = themes.flatMap((t) => t.sujets).filter((s) => s.cri);
 export const auHasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
-export const animalAuHasard = () => auHasard(animaux);
 export const placer = (x, y, echelle = 1, angle = 0) => ({ transform: `translate(${x} ${y}) rotate(${angle}) scale(${echelle})` });
 
 export function groupe(svg = '', attributs = {}) {
   const g = creer('g', { ...CONTOUR, ...attributs });
   g.innerHTML = svg;
-  return g;
-}
-
-/** L'animal, centré en (x, y). */
-export function invite(sujet, x = INVITE.x, y = INVITE.y, echelle = INVITE.echelle) {
-  const g = creer('g', placer(x, y, echelle));
-  const centre = creer('g', { transform: 'translate(-500 -220)' });
-  centre.append(dessinerSujet(sujet));
-  g.append(centre);
   return g;
 }
 
@@ -78,12 +63,11 @@ export const proposerBols = (plan, couleurs, toucher) => proposer(plan, couleurs
 })), (c) => toucher(c.couleur), 0);
 
 /**
- * Étaler en frottant du doigt. points : à recouvrir, dans le repère de `cible`.
- * dessus(p) : le doigt est-il sur la préparation ? centre : où battre l'invitation à toucher.
- * commencer(p) -> continuer(p, avant) ; terminer(points restés nus) quand presque tout est couvert.
+ * Suit les doigts posés sur la préparation, dans le repère de `cible`. Un halo, en `centre`, invite à toucher.
+ * dessus(p) : le doigt est-il sur la préparation ? commencer(p) -> continuer(p, avant), appelé aussi au départ.
+ * Renvoie de quoi arrêter.
  */
-export function frotter(svg, cible, { points, rayon, centre = { x: 0, y: 0 }, dessus, commencer, terminer }) {
-  let nus = points;
+export function suivreDoigts(svg, cible, { centre = { x: 0, y: 0 }, dessus = () => true, commencer }) {
   const doigts = new Map();
   const halo = groupe('<circle class="halo" r="70" stroke="none"/>', { 'pointer-events': 'none', ...placer(centre.x, centre.y) });
   cible.append(halo);
@@ -94,14 +78,9 @@ export function frotter(svg, cible, { points, rayon, centre = { x: 0, y: 0 }, de
   const ecoute = new AbortController();
   const option = { signal: ecoute.signal };
   const passer = (doigt, p) => {
-    nus = etaler(nus, doigt.dernier, p, rayon);
-    doigt.continuer(p, doigt.dernier);
+    const avant = doigt.dernier;
     doigt.dernier = p;
-    if (nus.length > points.length * (1 - COUVERT)) return;
-    ecoute.abort();
-    halo.remove();
-    terminer(nus);
-    sons.reussir();
+    doigt.continuer(p, avant);
   };
   svg.addEventListener('pointerdown', (e) => {
     const p = position(e);
@@ -120,6 +99,33 @@ export function frotter(svg, cible, { points, rayon, centre = { x: 0, y: 0 }, de
   for (const type of ['pointerup', 'pointercancel']) {
     svg.addEventListener(type, (e) => doigts.delete(e.pointerId), option);
   }
+  return () => {
+    ecoute.abort();
+    halo.remove();
+  };
+}
+
+/**
+ * Étaler en frottant du doigt. points : à recouvrir, dans le repère de `cible`.
+ * centre, dessus et commencer : voir suivreDoigts.
+ * terminer(points restés nus) quand presque tout est couvert.
+ */
+export function frotter(svg, cible, { points, rayon, centre, dessus, commencer, terminer }) {
+  let nus = points;
+  const arreter = suivreDoigts(svg, cible, {
+    centre, dessus,
+    commencer(depart) {
+      const continuer = commencer(depart);
+      return (p, avant) => {
+        nus = etaler(nus, avant, p, rayon);
+        continuer(p, avant);
+        if (nus.length > points.length * (1 - COUVERT)) return;
+        arreter();
+        terminer(nus);
+        sons.reussir();
+      };
+    },
+  });
 }
 
 /** Trace la couleur sous le doigt : le `commencer` d'un étalage de sauce ou de glaçage. */
@@ -129,50 +135,13 @@ export const peindreAuDoigt = (calque, couleur) => (p) => {
   return (q) => trace.setAttribute('d', `${trace.getAttribute('d')}L${q.x.toFixed(0)} ${q.y.toFixed(0)}`);
 };
 
-export const coche = (x, y, t = 1) => `<g transform="translate(${x} ${y}) scale(${t})"><g class="coche">
-  <circle r="27" fill="#3fa653" stroke="#fff" stroke-width="5"/><path d="M-12 1L-3 10L13-9" fill="none" stroke="#fff" stroke-width="8"/></g></g>`;
-
-/** L'animal et sa bulle, en haut du plan de travail ; le contenu se dessine autour de (880, 134). */
-export function bulle(plan, client) {
-  plan.append(
-    groupe('<path d="M790 18h180q18 0 18 18v196q0 18-18 18H790q-18 0-18-18V160l-22-14 22-14V36q0-18 18-18z" fill="#fff"/>'),
-    invite(client, 696, 134, 0.225),
-  );
-}
-
-/** Demande « tant de chaque » : [{ ingredient, combien }], cochée au fur et à mesure. */
-export function demandeListe(plan, client, commande) {
-  bulle(plan, client);
-  const enPlace = [];
-  const pas = Math.min(74, 220 / commande.length);
-  commande.forEach(({ ingredient, combien }, rang) => {
-    const y = 134 + (rang - (commande.length - 1) / 2) * pas;
-    const ecart = Math.min(66, 190 / combien);
-    for (let i = 0; i < combien; i++) {
-      const g = groupe(ingredient.dessin, placer(880 + (i - (combien - 1) / 2) * ecart, y, pas / 112));
-      plan.append(g);
-      enPlace.push({ ingredient, g });
-    }
-  });
-  const attendu = (ingredient) => enPlace.find((e) => e.ingredient === ingredient && !e.fait);
-  return {
-    accepte: (ingredient) => !!attendu(ingredient),
-    noter(ingredient) {
-      const e = attendu(ingredient);
-      e.fait = true;
-      e.g.insertAdjacentHTML('beforeend', coche(26, 24));
-      return enPlace.every((x) => x.fait);
-    },
-  };
-}
-
 /**
  * Bac d'ingrédients à glisser, inépuisables. Un ingrédient : { nom, dessin, taille?, dansBac? }.
- * poser(ingredient, x, y) -> true si posé. demande : { accepte(ingredient), noter(ingredient) -> complète ? }.
- * Le bouton de suite apparaît au premier ingrédient posé, ou quand la demande est complète.
+ * poser(ingredient, x, y) -> true si posé.
+ * Le bouton de suite apparaît au premier ingrédient posé.
  */
-export function remplirBac(plan, { ingredients, demande, poser, bouton, suite }) {
-  const places = cases(ingredients.length + 1, demande ? HAUT_COMMANDE : 0);
+export function remplirBac(plan, { ingredients, poser, bouton, suite }) {
+  const places = cases(ingredients.length + 1);
   const fin = places.at(-1);
   const valider = groupe(`<circle r="62" fill="transparent" stroke="none"/><circle class="halo" r="60" stroke="none"/>${bouton}`,
     { class: 'suite', 'aria-label': 'Continuer', ...placer(fin.x, fin.y) });
@@ -185,55 +154,14 @@ export function remplirBac(plan, { ingredients, demande, poser, bouton, suite })
     l: ingredient.taille ?? 90, h: ingredient.taille ?? 90,
     place: { ...places[i], echelle: ingredient.dansBac ?? 1 },
     lacher(x, y) {
-      if (demande && !demande.accepte(ingredient)) return false;
       if (!poser(ingredient, x, y)) return false;
-      const pret = !demande || demande.noter(ingredient);
-      if (pret) valider.style.display = '';
-      if (demande && pret) sons.feter();
-      else sons.reussir();
+      valider.style.display = '';
+      sons.reussir();
       remplir(ingredient, i);
       return true;
     },
   });
   ingredients.forEach(remplir);
-}
-
-/**
- * L'animal mange les morceaux que l'enfant touche.
- * morceaux : [{ contenu, x, y, echelle?, centre? }] ; centre : milieu du morceau dans son repère.
- * dansLOrdre : quel que soit l'endroit touché, c'est le dernier de la liste qui part.
- */
-export function servir(svg, { client, morceaux, dansLOrdre = false, bruit = sons.croquer, apres, finir }) {
-  const mangeur = invite(client);
-  svg.append(mangeur);
-  const restants = [];
-
-  function manger(part, { centre = { x: 0, y: 0 } }) {
-    part.style.pointerEvents = 'none';
-    svg.append(part); // passe devant l'animal
-    part.getBoundingClientRect(); // l'animation doit partir de la position actuelle
-    part.style.transform = `translate(${INVITE.x - centre.x * 0.12}px, ${INVITE.y - 50 - centre.y * 0.12}px) scale(.12)`;
-    apres(480, () => {
-      part.remove();
-      bruit();
-      mangeur.classList.remove('miam');
-      mangeur.getBoundingClientRect(); // relance l'animation à chaque bouchée
-      mangeur.classList.add('miam');
-      if (svg.querySelector('.part')) return;
-      apres(500, () => { sons.feter(); crier(client); });
-      apres(4000, finir);
-    });
-  }
-
-  for (const morceau of morceaux) {
-    const part = creer('g', { class: 'part' });
-    part.append(morceau.contenu);
-    part.style.transform = `translate(${morceau.x}px, ${morceau.y}px) scale(${morceau.echelle ?? 1})`;
-    const entree = [part, morceau];
-    restants.push(entree);
-    part.addEventListener('pointerdown', () => manger(...(dansLOrdre ? restants.pop() : entree)));
-    svg.append(part);
-  }
 }
 
 let decoupes = 0;
@@ -265,10 +193,3 @@ export function image(contenu) {
   return svg;
 }
 export const icone = (contenu) => `<svg viewBox="-300 -300 600 600"><g stroke="#3a3346" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${FOND}${contenu}</g></svg>`;
-
-/** Un animal (désigné par son cri) au-dessus de ce qu'il demande. */
-export function apercuCommande(cri, contenu, x = 0, y = -80, echelle = 0.72) {
-  const svg = image(contenu);
-  svg.append(invite(animaux.find((a) => a.cri === cri), x, y, echelle));
-  return svg;
-}

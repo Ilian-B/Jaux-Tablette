@@ -179,21 +179,37 @@ body {
 .arrive > * { transform-box: fill-box; transform-origin: center bottom; animation: sauter .45s ease-out 2; }
 @keyframes sauter { 50% { transform: scale(1.1); } }
 
-/* Pizza */
+/* Cuisine */
 .bol .choix { fill-opacity: 0; }
 .bol.choisi .choix { fill-opacity: 1; }
 .flamme { transform-box: fill-box; transform-origin: center bottom; animation: flamber .35s ease-in-out infinite alternate; }
 @keyframes flamber { from { transform: scale(1, .85); } to { transform: scale(.92, 1.12); } }
 .part { transition: transform .45s ease-in; }
-.miam > * > * { transform-box: fill-box; transform-origin: center bottom; animation: sauter .3s ease-out; }
 .vapeur { animation: fumer 1.6s ease-out 3 forwards; }
 @keyframes fumer { from { opacity: 1; transform: translateY(30px); } to { opacity: 0; transform: translateY(-60px); } }
-.coche { animation: apparait .3s ease-out; transform-box: fill-box; transform-origin: center; }
 .bol .choix { fill: #fff; }
 
 /* Tri */
 .saute { transform-box: fill-box; transform-origin: center bottom; animation: sauter .35s ease-out 2; }
 
-/* Gâteau */
+/* Fête */
 .confetti { animation: tomber 2.6s ease-in both; }
 @keyframes tomber { from { transform: translateY(0) rotate(0); } to { transform: translateY(1100px) rotate(500deg); } }
+
+/* Repas complet */
+.vole { transition: transform .5s ease-in-out; }
+.tranche { transition: transform .2s ease-out; }
+.hache { animation: hacher .22s ease-in; }
+@keyframes hacher { from { transform: translateY(-90px); } 70% { transform: translateY(14px); } to { transform: none; } }
+.retourne { animation: retourner-poele .6s ease-in-out; }
+@keyframes retourner-poele { 50% { transform: translateY(-110px) scale(1.12, .04); } }
+.mache { transform-box: fill-box; transform-origin: center; animation: macher .24s ease-in-out infinite alternate; }
+@keyframes macher { from { transform: scale(.94, 1.06); } to { transform: scale(1.08, .88); } }
+.barbouille > *, .tache { transition: opacity .3s; }
+.efface { opacity: 0; }
+.mousse { transition: transform .9s ease-in, opacity .9s; }
+.mousse.rincee { transform: translateY(150px); opacity: 0; }
+.jet { stroke-dasharray: 46 22; animation: couler .35s linear infinite; }
+@keyframes couler { to { stroke-dashoffset: -68; } }
+.eclat { transform-box: fill-box; transform-origin: center; animation: briller 1s ease-in-out infinite alternate; }
+@keyframes briller { from { transform: scale(.3) rotate(0); opacity: .2; } to { transform: scale(1.1) rotate(30deg); opacity: 1; } }
