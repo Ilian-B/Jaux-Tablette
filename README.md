@@ -38,7 +38,12 @@ Il faut Node.js ; il n'y a rien à installer.
 Sur l'iPad : ouvrir l'adresse dans Safari, puis Partager > Sur l'écran d'accueil.
 
 Le mode hors ligne demande HTTPS. Il ne marche donc pas avec l'adresse Wi-Fi
-locale : il faudra mettre les fichiers sur un hébergement statique en HTTPS.
+locale, seulement avec la version en ligne.
+
+## En ligne
+
+https://ilian-b.github.io/Jaux-Tablette/ : chaque envoi sur `main` lance les tests,
+puis publie le jeu sur GitHub Pages (`.github/workflows/publier.yml`).
 
 Pour empêcher l'enfant de quitter le jeu : Réglages > Accessibilité > Accès guidé.
 
